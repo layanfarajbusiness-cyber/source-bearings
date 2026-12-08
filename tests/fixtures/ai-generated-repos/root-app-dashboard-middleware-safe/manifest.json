@@ -1,0 +1,20 @@
+{
+  "repoName": "root-app-dashboard-middleware-safe",
+  "style": "Root app directory dashboard protected by middleware",
+  "framework": "Next.js App Router",
+  "variation": "root-app-middleware-dashboard",
+  "nearMissType": "middleware-covers-root-app-route",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "app/dashboard/page.tsx",
+      "safePattern": "Root middleware verifies the session before dashboard pages run.",
+      "reason": "The middleware matcher covers /dashboard and verifies a session cookie before allowing the request.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Regression for root app/... projects where src/app/... is not used."
+}

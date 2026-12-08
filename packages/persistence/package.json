@@ -1,0 +1,37 @@
+{
+  "name": "@procli/persistence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL repositories, migrations, object storage, queue and cache adapters.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b && node ../../scripts/build/copy-persistence-assets.mjs",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false",
+    "migrate": "ts-node -r tsconfig-paths/register --project tsconfig.json src/database/run-migrations.ts",
+    "provision-app-role": "ts-node -r tsconfig-paths/register --project tsconfig.json src/database/provision-app-role.ts",
+    "check-role": "ts-node -r tsconfig-paths/register --project tsconfig.json src/database/provision-app-role.ts --check"
+  },
+  "dependencies": {
+    "@procli/analysis": "workspace:*",
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*",
+    "@procli/shared": "workspace:*",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "repoName": "raw-sql-orderby-user-input-unsafe",
+  "style": "Raw SQL with user-controlled ORDER BY",
+  "framework": "Next.js App Router + Prisma",
+  "variation": "raw-sql-orderby-user-input",
+  "nearMissType": "unsafe",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "reason": "User-controlled sort value is concatenated into ORDER BY.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Unsafe dynamic SQL identifier fixture."
+}

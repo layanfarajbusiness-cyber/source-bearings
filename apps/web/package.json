@@ -1,0 +1,29 @@
+{
+  "name": "@procli/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repository browser for routes, pages, journeys, and data flows.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node ../../scripts/deploy/web-standalone.mjs",
+    "start": "node ../../scripts/deploy/web-start.mjs",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .next"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.6.4",
+    "@procli/analysis": "workspace:*",
+    "@procli/api-client": "workspace:*",
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*",
+    "@procli/ui": "workspace:*",
+    "next": "^15.5.29",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0"
+  }
+}

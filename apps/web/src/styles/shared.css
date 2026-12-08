@@ -1,0 +1,163 @@
+/**
+ * Shared primitives: forms, fields, inputs and lists.
+ *
+ * Focus is always visible. Every interactive element here gets the same
+ * two-pixel outline, and none of them removes it.
+ */
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+.pc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* A row of controls that belong to one action, wrapping rather than shrinking
+   below a usable width. */
+.pc-form--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pc-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.pc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.pc-field--grow {
+  flex: 1 1 320px;
+}
+
+.pc-field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text);
+}
+
+.pc-field__optional {
+  font-weight: 400;
+  color: var(--pc-text-subtle);
+}
+
+.pc-field__hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-input {
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--pc-text);
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm);
+}
+
+.pc-input:focus-visible,
+.pc-button:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 2px;
+}
+
+.pc-input--textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.55;
+}
+
+.pc-input--mono {
+  font-family: var(--pc-font-mono);
+  font-size: 12.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Lists
+   -------------------------------------------------------------------------- */
+
+.pc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-list__item:last-child {
+  border-bottom: none;
+}
+
+/* The row a deep link arrived at. Tinted *and* outlined, so the highlight
+   survives a display where the tint is imperceptible. */
+.pc-list__item--highlighted {
+  background: var(--pc-violet-soft);
+  box-shadow: inset 3px 0 0 var(--pc-violet);
+  padding-inline: 12px;
+  border-radius: var(--pc-radius-sm);
+}
+
+.pc-list__main {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pc-list__aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pc-list__title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--pc-text);
+  overflow-wrap: anywhere;
+}
+
+.pc-list__description {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--pc-text-muted);
+}
+
+.pc-muted {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--pc-text-muted);
+}
+

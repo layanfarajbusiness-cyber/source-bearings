@@ -1,0 +1,1 @@
+export const OPENAI_API_KEY = "replace_me";

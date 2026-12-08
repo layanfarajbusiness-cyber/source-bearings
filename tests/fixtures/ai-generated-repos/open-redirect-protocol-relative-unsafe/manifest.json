@@ -1,0 +1,22 @@
+{
+  "repoName": "open-redirect-protocol-relative-unsafe",
+  "style": "Login callback checks only startsWith slash",
+  "framework": "Next.js App Router",
+  "variation": "open-redirect-protocol-relative",
+  "nearMissType": "unsafe",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "reason": "A startsWith('/') check still allows protocol-relative URLs beginning with //.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Unsafe near-miss for redirect validation."
+}

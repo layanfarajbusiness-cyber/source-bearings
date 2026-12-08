@@ -1,0 +1,17 @@
+{
+  "repoName": "stripe-webhook-clean",
+  "style": "Bolt-style billing webhook route without normal session auth",
+  "framework": "Next.js App Router + Stripe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/webhook/stripe/route.ts",
+      "safePattern": "Stripe raw-body signature verification",
+      "reason": "Webhook routes do not use normal auth, but the provider signature is verified before handling events."
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Webhook should not be treated as unauthenticated just because it lacks session auth."
+}

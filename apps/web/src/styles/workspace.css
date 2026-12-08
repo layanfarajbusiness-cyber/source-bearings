@@ -1,0 +1,570 @@
+/* Application shell and shared workspace surfaces. */
+
+/* ------------------------------------------------------------------ shell */
+
+.pc-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--pc-sidebar-width) 1fr;
+  grid-template-rows: var(--pc-topbar-height) 1fr;
+  grid-template-areas:
+    'topbar topbar'
+    'sidebar main';
+  background: var(--pc-canvas);
+}
+
+/* --------------------------------------------------------------- top bar */
+
+.pc-topbar {
+  grid-area: topbar;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 22px;
+  background: var(--pc-ink);
+  border-bottom: 1px solid var(--pc-ink-border);
+  color: var(--pc-on-ink);
+}
+
+.pc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(var(--pc-sidebar-width) - 22px);
+  flex: none;
+}
+
+.pc-brand__name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pc-topbar__context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pc-topbar__context .pc-chip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: none;
+}
+
+.pc-iconbutton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pc-on-ink-muted);
+  cursor: pointer;
+}
+
+.pc-iconbutton:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.pc-themetoggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--pc-radius-pill);
+}
+
+.pc-themetoggle__option {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pc-on-ink-muted);
+  cursor: pointer;
+}
+
+.pc-themetoggle__option[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------- sidebar */
+
+.pc-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: var(--pc-topbar-height);
+  align-self: start;
+  height: calc(100vh - var(--pc-topbar-height));
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 18px;
+  overflow-y: auto;
+  background: var(--pc-ink);
+  color: var(--pc-on-ink-muted);
+}
+
+.pc-sidebar__group + .pc-sidebar__group {
+  border-top: 1px solid var(--pc-ink-border);
+}
+
+.pc-sidebar__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--pc-ink-border);
+}
+
+.pc-navitem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.35;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: var(--pc-radius-lg);
+  background: transparent;
+  color: var(--pc-on-ink-muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.pc-navitem:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pc-navitem--open {
+  color: #ffffff;
+  font-weight: 650;
+}
+
+.pc-navitem--open .pc-navitem__icon {
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-navitem--active {
+  background: var(--pc-violet-strong);
+  color: #ffffff;
+  font-weight: 650;
+}
+
+.pc-navitem--active:hover {
+  background: var(--pc-violet-strong);
+}
+
+.pc-navitem__icon {
+  display: inline-flex;
+  padding-top: 1px;
+}
+
+.pc-navitem__chevron {
+  margin-left: auto;
+  padding-top: 2px;
+  transition: transform 160ms ease;
+}
+
+.pc-navitem--open > .pc-navitem__chevron {
+  transform: rotate(180deg);
+}
+
+.pc-navitem__count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--pc-radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.pc-navitem--active .pc-navitem__count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ------------------------------------------------------------------ main */
+
+.pc-main {
+  grid-area: main;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--pc-page-gutter);
+}
+
+.pc-page {
+  display: grid;
+  gap: 20px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pc-page__section {
+  display: grid;
+  gap: 14px;
+}
+
+.pc-section__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pc-section__count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pc-text-subtle);
+}
+
+.pc-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.pc-grid--stats {
+  grid-template-columns: repeat(auto-fit, minmax(212px, 1fr));
+}
+
+.pc-grid--cards {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.pc-grid--split {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* ------------------------------------------------------- summary cards */
+
+.pc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-xl);
+  background: var(--pc-surface);
+  box-shadow: var(--pc-shadow-sm);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.pc-summary:hover {
+  border-color: var(--pc-violet);
+  box-shadow: var(--pc-shadow-md);
+  transform: translateY(-2px);
+}
+
+.pc-summary__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pc-summary__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.pc-summary__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-summary__count {
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pc-summary__posture {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pc-summary__explanation {
+  font-size: 13.5px;
+  color: var(--pc-text-muted);
+  line-height: 1.45;
+}
+
+.pc-summary__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-violet-on-soft);
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 1100px) {
+  .pc-grid--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'topbar'
+      'main';
+  }
+
+  /* Project and scope stay in the hero on small screens, so the bar keeps
+     identity and tools only rather than scrolling sideways. */
+  .pc-topbar__context {
+    display: none;
+  }
+
+  .pc-hero__actions {
+    margin-left: 0;
+  }
+
+  .pc-hero__title {
+    letter-spacing: -0.025em;
+  }
+
+  .pc-sidebar {
+    position: fixed;
+    top: var(--pc-topbar-height);
+    left: 0;
+    width: min(86vw, var(--pc-sidebar-width));
+    z-index: 40;
+    transform: translateX(-102%);
+    transition: transform 180ms ease;
+    box-shadow: var(--pc-shadow-lg);
+  }
+
+  .pc-sidebar[data-open='true'] {
+    transform: translateX(0);
+  }
+
+  .pc-brand {
+    width: auto;
+  }
+
+  
+
+  
+
+  .pc-main {
+    padding: 16px;
+  }
+
+  .pc-hero {
+    padding: 26px 22px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pc-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .pc-topbar__tools {
+    gap: 6px;
+  }
+
+  /* The theme choice stays available in settings; the bar keeps only the
+     controls a small screen has room for. */
+  .pc-themetoggle {
+    display: none;
+  }
+
+  
+
+  
+}
+
+@media (min-width: 901px) {
+  .pc-sidebar__toggle {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------ repository connection */
+
+.pc-repo__list {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.pc-repo__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-repo__row:last-child {
+  border-bottom: none;
+}
+
+.pc-repo__identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pc-repo__name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pc-repo__meta {
+  font-size: 12.5px;
+  color: var(--pc-text-subtle);
+}
+
+.pc-repo__connect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The branch is editable before connecting: the branch worth reading
+   is often not the default, and changing it later means re-running everything. */
+.pc-input {
+  height: 34px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--pc-text);
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+}
+
+.pc-input:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 1px;
+}
+
+.pc-input--branch {
+  width: 148px;
+}
+
+.pc-repo__status {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.pc-repo__commit,
+.pc-repo__coverage {
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-repo__commit code {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-surface-muted);
+}
+
+.pc-repo__failure {
+  font-size: 13px;
+  color: var(--pc-critical);
+}
+
+.pc-repo__reference {
+  color: var(--pc-text-subtle);
+}
+
+/* Limitations sit inside the status block, never below the actions: a
+   qualification separated from the claim it qualifies stops being read. */
+.pc-repo__limitations {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--pc-warning);
+}
+
+.pc-repo__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.pc-repo__note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--pc-text-subtle);
+}
+
+@media (max-width: 560px) {
+  .pc-repo__row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pc-repo__connect {
+    width: 100%;
+  }
+
+  .pc-input--branch {
+    flex: 1;
+    width: auto;
+  }
+}
+

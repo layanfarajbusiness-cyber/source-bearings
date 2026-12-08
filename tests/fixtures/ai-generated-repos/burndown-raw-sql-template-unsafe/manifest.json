@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-raw-sql-template-unsafe",
+  "style": "Search route with interpolated queryRawUnsafe template",
+  "framework": "Next.js App Router + Prisma",
+  "variation": "template-interpolation",
+  "nearMissType": "source-to-sink-raw-sql",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "reason": "Search parameter flows into a raw SQL string passed to queryRawUnsafe.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "Source line"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "P19 confirmed findings require source-to-sink raw SQL evidence."
+}

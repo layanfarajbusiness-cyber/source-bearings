@@ -1,0 +1,22 @@
+{
+  "repoName": "zod-validation-after-use-unsafe",
+  "style": "Generated CRUD route with validation after write",
+  "framework": "Next.js App Router + Zod",
+  "variation": "validation-after-use",
+  "nearMissType": "unsafe-ordering",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P07-V2",
+      "file": "src/app/api/projects/route.ts",
+      "reason": "The raw request body is written before schema.parse runs.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Prevents validation keyword presence from suppressing unsafe ordering."
+}

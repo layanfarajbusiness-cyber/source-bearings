@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-validation-import-unused-unsafe",
+  "style": "Route imports a schema but writes raw body",
+  "framework": "Next.js App Router",
+  "variation": "unused-schema-import",
+  "nearMissType": "validation-present-not-applied",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P07-V2",
+      "file": "src/app/api/profile/route.ts",
+      "reason": "The route imports a schema but writes request body fields directly without parsing.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "Source line"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Validation imports alone are not enough; source-to-sink must be guarded."
+}

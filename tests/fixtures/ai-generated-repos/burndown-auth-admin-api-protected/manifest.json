@@ -1,0 +1,28 @@
+{
+  "repoName": "burndown-auth-admin-api-protected",
+  "style": "AI-generated admin export with explicit guard",
+  "framework": "Next.js App Router",
+  "variation": "admin-guard-before-read",
+  "nearMissType": "auth-and-role-safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/api/admin/export/route.ts",
+      "safePattern": "requireAdmin before sensitive admin read",
+      "reason": "The route has a strong server-side admin/auth guard before the sensitive operation.",
+      "expectedRuleState": "SUPPRESSED"
+    },
+    {
+      "ruleId": "P08-V2",
+      "file": "src/app/api/admin/export/route.ts",
+      "safePattern": "requireAdmin role check",
+      "reason": "The route uses an admin role guard before exporting users.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Safe admin fixture prevents auth/role detectors from firing when the guard is explicit."
+}

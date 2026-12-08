@@ -1,0 +1,23 @@
+{
+  "repoName": "next-ai-chat-clean",
+  "style": "Cursor-style chat app with noisy inline helpers",
+  "framework": "Next.js App Router",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "safePattern": "checkIpRateLimit before OpenAI call",
+      "reason": "The expensive AI call is guarded before streamText executes."
+    },
+    {
+      "ruleId": "P03-V2",
+      "file": ".env.local.example",
+      "safePattern": "template env file only",
+      "reason": "The env file is an example template, not a runtime env file."
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Looks like a quick AI-generated chat route but has rate limiting and validation."
+}

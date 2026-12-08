@@ -1,0 +1,22 @@
+{
+  "repoName": "webhook-signature-near-miss",
+  "style": "Webhook imports verifier but processes JSON first",
+  "framework": "Next.js App Router + Stripe",
+  "variation": "webhook-imported-verifier-unused",
+  "nearMissType": "unsafe-keyword-presence",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/webhook/stripe/route.ts",
+      "reason": "A verifier is imported but not called before processing the webhook body.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Prevents import-only signature false negatives."
+}

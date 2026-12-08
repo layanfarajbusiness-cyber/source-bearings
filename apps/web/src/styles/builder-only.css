@@ -1,0 +1,3868 @@
+/**
+ * The workspace's own surfaces: the shell additions, the workspace switcher,
+ * the settings page, and the states every destination shares.
+ *
+ * The same three rules as the rest of the workspace apply. Focus is always
+ * visible and nothing here removes the global outline. State is never carried
+ * by colour alone: every tone below sits next to words that say the same
+ * thing, because a coverage state rendered only as a colour is unreadable to
+ * the people most likely to be checking it. And motion is limited to short
+ * transitions, switched off under a reduced-motion preference.
+ */
+
+/* Pages outside a workspace have no sidebar, so the main area takes the row. */
+.pc-shell--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'topbar'
+    'main';
+}
+
+.pc-brand__home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--pc-radius-lg);
+}
+
+.pc-brand__home:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 3px;
+}
+
+.pc-sidebar__heading {
+  margin: 14px 14px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pc-on-ink-muted);
+  opacity: 0.8;
+}
+
+.pc-navitem--back {
+  padding-block: 10px;
+  font-size: 13.5px;
+}
+
+/* The same arrow the rest of the product uses, pointing back. */
+.pc-navitem__icon--back {
+  transform: scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   The workspace switcher
+   -------------------------------------------------------------------------- */
+
+.pc-switcher {
+  position: relative;
+  min-width: 0;
+}
+
+.pc-switcher__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 280px;
+  padding: 5px 16px 5px 12px;
+  border-radius: var(--pc-radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pc-switcher__summary::-webkit-details-marker {
+  display: none;
+}
+
+.pc-switcher__summary:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 2px;
+}
+
+.pc-switcher__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-switcher[open] .pc-switcher__summary .pc-icon {
+  transform: rotate(180deg);
+}
+
+.pc-switcher__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  min-width: 280px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  background: var(--pc-surface);
+  box-shadow: var(--pc-shadow-lg);
+}
+
+.pc-switcher__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: var(--pc-radius-sm);
+  color: var(--pc-text);
+  text-decoration: none;
+}
+
+.pc-switcher__item:hover,
+.pc-switcher__item:focus-visible {
+  background: var(--pc-surface-muted);
+}
+
+.pc-switcher__item[aria-current='page'] {
+  box-shadow: inset 3px 0 0 var(--pc-violet);
+}
+
+.pc-switcher__name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pc-switcher__repo {
+  font-family: var(--pc-font-mono);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Workspace settings
+   -------------------------------------------------------------------------- */
+
+.pc-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 920px;
+}
+
+.pc-settings__danger {
+  border-color: var(--pc-critical);
+}
+
+.pc-settings__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--pc-text);
+}
+
+.pc-settings__confirm input {
+  margin-top: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Coverage and derivation states
+   --------------------------------------------------------------------------
+   Builder Only's central promise is that a reader can always tell a proven
+   claim from a guess from a gap. These are the badges that carry it. Each one
+   is a word plus a tone, never a tone alone.
+   -------------------------------------------------------------------------- */
+
+.pc-coverage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--pc-radius-pill);
+  border: 1px solid var(--pc-border-strong);
+  background: var(--pc-surface-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-coverage--available {
+  border-color: var(--pc-violet);
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-coverage--partial {
+  border-style: dashed;
+}
+
+.pc-coverage--unavailable {
+  border-style: dotted;
+}
+
+/* --------------------------------------------------------------------------
+   Destination screens before their workstream lands
+   -------------------------------------------------------------------------- */
+
+.pc-destination {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-destination__purpose {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-destination__limitations {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   The route workspace and the page replica
+   --------------------------------------------------------------------------
+   Two rules shape everything below. The first is containment: the replica
+   draws a customer's page inside Procli's own interface, so it lives in a
+   bounded, scrolling box and no rule here lets its contents out of that box.
+   The renderer refuses `position` and `transform` from a repository for the
+   same reason — a replica that can cover the product's chrome is a phishing
+   surface, not a preview.
+
+   The second is that a claim is never a colour. An unknown region, a bounded
+   component and a selected node each carry a word as well as a tone, because
+   the reader most likely to be checking whether something is proven is the
+   one least well served by a tint.
+   -------------------------------------------------------------------------- */
+
+.pc-pv-workspace {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) minmax(220px, 340px);
+  gap: 16px;
+  align-items: start;
+  min-height: 0;
+}
+
+.pc-pv-workspace[data-hierarchy-collapsed='true'] {
+  grid-template-columns: auto minmax(0, 1fr) minmax(220px, 340px);
+}
+
+.pc-pv-workspace[data-inspector-collapsed='true'] {
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) auto;
+}
+
+.pc-pv-workspace[data-hierarchy-collapsed='true'][data-inspector-collapsed='true'] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* A region that was never passed is absent from the document, so its column
+   must go with it. Reserving a track for a slot nobody filled squeezes the
+   replica — the one surface the workspace exists for — into the narrowest
+   column on the screen. */
+.pc-pv-workspace[data-has-hierarchy='false'][data-has-inspector='false'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pc-pv-workspace[data-has-hierarchy='false'][data-has-inspector='true'] {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+}
+
+.pc-pv-workspace[data-has-hierarchy='true'][data-has-inspector='false'] {
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+}
+
+/* Narrow screens stack the three regions, replica first, so the dominant
+   surface is the one the workspace exists for. */
+@media (max-width: 900px) {
+  .pc-pv-workspace,
+  .pc-pv-workspace[data-hierarchy-collapsed='true'],
+  .pc-pv-workspace[data-inspector-collapsed='true'],
+  .pc-pv-workspace[data-hierarchy-collapsed='true'][data-inspector-collapsed='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pc-pv-workspace__centre {
+    order: -1;
+  }
+}
+
+.pc-pv-workspace__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  background: var(--pc-surface);
+}
+
+.pc-pv-workspace__sidehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pc-pv-workspace__sidetitle {
+  font-size: 12.5px;
+  font-weight: 640;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-workspace__toggle {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface-muted);
+  padding: 2px 10px;
+  font-size: 12px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pc-pv-workspace__sidebody {
+  min-width: 0;
+  overflow: auto;
+}
+
+.pc-pv-workspace__centre {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pc-pv-workspace__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pc-pv-workspace__route {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--pc-text-muted);
+}
+
+/* The containing box. It no longer scrolls: the canvas inside it owns the
+   one scroller, because a replica nested in its own scroller inside the
+   page's scroller is the arrangement where a reader loses the bottom of a
+   tall page and cannot tell why. */
+.pc-pv-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   The canvas: the fence between a customer's page and Procli's own interface
+   -------------------------------------------------------------------------- */
+
+.pc-pv-canvas {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  /* Deliberately neutral and deliberately not the app surface: the reader has
+     to be able to see where Procli stops and the reconstruction starts. */
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--pc-surface-sunken, #f4f5f7) 0 8px,
+      var(--pc-surface, #fff) 8px 16px
+    );
+  /* Three fences, none of which trust the repository: a new stacking context
+     so nothing inside can sit above Procli's chrome, layout and paint
+     containment so nothing escapes the box, and a clip so an over-wide
+     element scrolls rather than covers. */
+  isolation: isolate;
+  contain: layout paint style;
+  overflow: hidden;
+}
+
+.pc-pv-canvas__scroll {
+  max-height: min(72vh, 760px);
+  overflow: auto;
+  padding: 16px;
+  /* The containing block for repository `position: absolute`, so a replica
+     element positioned against its ancestors stays inside the canvas. */
+  position: relative;
+}
+
+.pc-pv-canvas__scroll:focus-visible {
+  outline: 2px solid var(--pc-focus, #4c5fd7);
+  outline-offset: -2px;
+}
+
+.pc-pv-canvas__scale {
+  /* Width and zoom are Procli's, applied outside the replica's own box so
+     nothing about them reaches the reconstructed styling. */
+  max-width: none;
+}
+
+.pc-pv-canvas__page {
+  background: var(--pc-surface, #fff);
+  border-radius: var(--pc-radius);
+  padding: 16px;
+  min-height: 120px;
+}
+
+/* --------------------------------------------------------------------------
+   Fidelity and reconstruction status
+   -------------------------------------------------------------------------- */
+
+.pc-pv-fidelity {
+  border: 1px solid var(--pc-border);
+  border-left-width: 4px;
+  border-radius: var(--pc-radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Tone is carried by a word in the markup as well as by this colour. */
+.pc-pv-fidelity--partial {
+  border-left-color: var(--pc-amber, #b26a00);
+}
+
+.pc-pv-fidelity--blocked {
+  border-left-color: var(--pc-danger, #b3261e);
+}
+
+.pc-pv-fidelity__status {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.pc-pv-fidelity__tag {
+  font-weight: 650;
+}
+
+.pc-pv-fidelity__detail,
+.pc-pv-fidelity__headline {
+  margin: 0;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-fidelity__summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pc-pv-fidelity__list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pc-pv-fidelity__item {
+  display: grid;
+  gap: 2px;
+  border-top: 1px solid var(--pc-border);
+  padding-top: 6px;
+}
+
+.pc-pv-fidelity__name {
+  font-weight: 600;
+}
+
+.pc-pv-fidelity__state,
+.pc-pv-fidelity__question,
+.pc-pv-fidelity__sentence {
+  color: var(--pc-text-muted);
+  font-size: 12.5px;
+}
+
+.pc-pv-fidelity__codelist {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-family: var(--pc-font-mono, monospace);
+  font-size: 11.5px;
+}
+
+.pc-pv-absent {
+  border: 1px solid var(--pc-border);
+  border-left: 4px solid var(--pc-danger, #b3261e);
+  border-radius: var(--pc-radius-lg);
+  padding: 16px;
+}
+
+.pc-pv-absent--partial {
+  border-left-color: var(--pc-amber, #b26a00);
+}
+
+.pc-pv-absent__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.pc-pv-absent__detail {
+  margin: 0;
+  color: var(--pc-text-muted);
+  font-size: 13.5px;
+}
+
+.pc-pv-absent__codes {
+  margin: 8px 0 0;
+  font-family: var(--pc-font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar controls
+   -------------------------------------------------------------------------- */
+
+.pc-pv-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.pc-pv-control__note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pc-pv-zoom__button,
+.pc-pv-toolbar__toggle {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pc-pv-zoom__button:focus-visible,
+.pc-pv-toolbar__toggle:focus-visible,
+.pc-pv-control__select:focus-visible,
+.pc-pv-control__number:focus-visible {
+  outline: 2px solid var(--pc-focus, #4c5fd7);
+  outline-offset: 2px;
+}
+
+.pc-pv-zoom__value {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+
+.pc-pv-toolbar__advanced {
+  flex-basis: 100%;
+}
+
+.pc-pv-toolbar__advancedbody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* A layout boundary is a label plus an outline, never an outline alone: a
+   reader who cannot distinguish the outline colour still reads the label. */
+.pc-pv-node[data-boundaries='true'] {
+  outline: 1px dashed var(--pc-border-strong, #8a8f98);
+  outline-offset: 2px;
+}
+
+.pc-pv-boundary {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--pc-text-muted);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+  padding: 1px 8px;
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-pv-canvas,
+  .pc-pv-canvas__scale {
+    transition: none !important;
+  }
+}
+
+.pc-pv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-pv-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-pv-switch__modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+}
+
+.pc-pv-switch__mode {
+  border: 0;
+  border-radius: var(--pc-radius-pill);
+  background: transparent;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pc-pv-switch__mode[aria-pressed='true'] {
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  text-decoration: underline;
+}
+
+.pc-pv-switch__overlays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  padding: 8px 12px;
+}
+
+.pc-pv-switch__legend {
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-switch__overlay {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.pc-pv-switch__overlaynote {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   The replica itself
+   -------------------------------------------------------------------------- */
+
+.pc-pv-replica {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pc-pv-replica__empty {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-node {
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius-sm, 6px);
+  padding: 2px 4px;
+}
+
+.pc-pv-node:hover {
+  border-color: var(--pc-border);
+}
+
+.pc-pv-node[aria-selected='true'] {
+  border-color: var(--pc-violet);
+  background: var(--pc-violet-soft);
+}
+
+.pc-pv-node__children {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-pv-node--region > .pc-pv-node__children,
+.pc-pv-node--form > .pc-pv-node__children,
+.pc-pv-node--list > .pc-pv-node__children {
+  padding-left: 4px;
+}
+
+/* The word "Selected" is present for every selected node and hidden from
+   sight, so selection is never only the tint above. */
+.pc-pv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pc-pv-heading {
+  margin: 0;
+}
+
+.pc-pv-link {
+  text-decoration: underline;
+  color: var(--pc-violet-on-soft, inherit);
+}
+
+.pc-pv-button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm, 6px);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pc-pv-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pc-pv-field__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-field__control {
+  display: block;
+  min-width: 160px;
+  padding: 6px 10px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm, 6px);
+  background: var(--pc-surface-muted);
+  font-size: 13px;
+}
+
+.pc-pv-caption {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 640;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-properties__key::after {
+  content: ': ';
+}
+
+/* Dynamic content. Marked as a placeholder in words, because inventing a
+   plausible row is the one thing a replica must never do. */
+.pc-pv-placeholder {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px dashed var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm, 6px);
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-placeholder__tag,
+.pc-pv-asset__tag,
+.pc-pv-bounded__tag,
+.pc-pv-unknown__tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pc-pv-asset {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px dashed var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm, 6px);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+/* A bounded component and an unknown region are drawn, never dropped, and
+   never made to look like reconstructed content. */
+.pc-pv-bounded,
+.pc-pv-unknown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 2px dashed var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm, 6px);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 6px,
+    var(--pc-surface-muted) 6px,
+    var(--pc-surface-muted) 12px
+  );
+  font-size: 12.5px;
+}
+
+.pc-pv-bounded__name {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+}
+
+.pc-pv-bounded__note,
+.pc-pv-unknown__note {
+  color: var(--pc-text-muted);
+  line-height: 1.55;
+}
+
+/* Page mode: the unresolved parts of a page stay visible but stop talking.
+   The explanation lives in X-ray and the inspector, not across the page. */
+.pc-pv-placeholder--quiet {
+  padding: 1px 6px;
+  border-style: dotted;
+  font-size: inherit;
+  color: var(--pc-text-subtle, var(--pc-text-muted));
+}
+
+.pc-pv-bounded--quiet,
+.pc-pv-unknown--quiet {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-width: 1px;
+  background: transparent;
+  color: var(--pc-text-subtle, var(--pc-text-muted));
+  font-size: 12px;
+}
+
+.pc-pv-fidelity__count {
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-unattributed {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+/* X-ray chrome. It sits beside a node and never replaces it. */
+.pc-pv-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--pc-violet);
+  background: var(--pc-surface-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.pc-pv-overlay__term {
+  font-weight: 700;
+}
+
+.pc-pv-overlay__term::after {
+  content: ' — ';
+}
+
+.pc-pv-limitations {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm, 6px);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-pv-limitations__title {
+  font-weight: 640;
+}
+
+.pc-pv-limitations__list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-pv-node {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The element inspector
+   --------------------------------------------------------------------------
+   Nine sections, always all nine, always in the same order. A section with
+   nothing to say still renders, because hiding it would make "this element has
+   no actions" and "this build does not analyse actions" both look like the
+   section simply not being there.
+
+   Progressive disclosure is a native `<details>`: the short answer is always
+   visible, the detail opens without JavaScript, and a keyboard reaches all of
+   it without anything here having to reimplement a disclosure widget.
+   -------------------------------------------------------------------------- */
+
+.pc-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pc-inspector__idle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-inspector__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+
+.pc-inspector__derivation {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__section {
+  border-bottom: 1px solid var(--pc-border);
+  padding-bottom: 6px;
+}
+
+.pc-inspector__summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 640;
+}
+
+.pc-inspector__label {
+  font: inherit;
+  color: var(--pc-text);
+}
+
+/* The word, not only the treatment. A reader checking whether a section is
+   empty or unanalysed is the reader least well served by a tint. */
+.pc-inspector__flag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  border: 1px dotted var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+  padding: 1px 8px;
+}
+
+.pc-inspector__answer {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--pc-text);
+  overflow-wrap: anywhere;
+}
+
+.pc-inspector__section--unanswered .pc-inspector__answer {
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__details {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-inspector__detail {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   The source excerpt
+   --------------------------------------------------------------------------
+   A bounded window of repository source, always rendered as text. The window
+   opens above the evidence so a reader has context, so the numbering starts
+   where the window starts rather than where the evidence does — numbering it
+   from the range would put the wrong number beside every line and send anyone
+   checking the file to the wrong place.
+
+   The evidence range is marked by a left border and a tint together. The tint
+   alone would be a claim carried by colour, which is exactly the reader this
+   panel exists for least well served.
+   -------------------------------------------------------------------------- */
+
+.pc-source {
+  margin: 8px 0 0;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm, 6px);
+  background: var(--pc-surface-muted);
+  overflow: hidden;
+}
+
+.pc-source__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pc-border);
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-source__path {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  color: var(--pc-text);
+  overflow-wrap: anywhere;
+}
+
+.pc-source__link {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.pc-source__lines {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  overflow-x: auto;
+}
+
+.pc-source__line {
+  display: flex;
+  gap: 10px;
+  padding: 0 10px;
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+/* Border and tint together: the range a claim rests on is not carried by
+   colour alone. */
+.pc-source__line--evidence {
+  background: var(--pc-violet-soft);
+  box-shadow: inset 2px 0 0 var(--pc-violet);
+}
+
+.pc-source__number {
+  min-width: 3ch;
+  text-align: right;
+  color: var(--pc-text-muted);
+  user-select: none;
+}
+
+.pc-source__code {
+  font: inherit;
+  color: var(--pc-text);
+}
+
+.pc-source__withheld,
+.pc-source__absent {
+  margin: 0;
+  padding: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--pc-text-muted);
+}
+
+.pc-source__limitations {
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 1px solid var(--pc-border);
+  font-size: 11px;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Overview
+   --------------------------------------------------------------------------
+   Almost entirely counts, which makes it the surface where a claim is most
+   easily overstated. Every figure here is licensed by the domain behind it,
+   and where it is not, the reason is rendered in place of the number — so the
+   styling never has to work around a zero that should not have been produced.
+
+   Coverage carries a word as well as a treatment, for the reader checking
+   whether an empty section is a finding or a gap.
+   -------------------------------------------------------------------------- */
+
+.pc-overview-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.pc-overview-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  min-width: 0;
+}
+
+.pc-overview-grid__label {
+  font-size: 12.5px;
+  font-weight: 640;
+  color: var(--pc-text-muted);
+}
+
+.pc-overview-grid__why {
+  font-size: 11px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-coverage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-coverage-list__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-coverage-list__label {
+  font-size: 13px;
+  font-weight: 640;
+}
+
+.pc-coverage-list__headline,
+.pc-coverage-list__codes {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .pc-coverage-list__item {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-coverage-list__headline,
+  .pc-coverage-list__codes {
+    grid-column: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The X-ray legend
+   --------------------------------------------------------------------------
+   Every overlay says what its marks mean, in words. An overlay whose meaning
+   has to be learned from the shape of its outlines is one that means nothing
+   to the reader who cannot see the outlines, and not much to anyone opening it
+   for the first time.
+
+   It carries `data-overlay` like every other annotation, so it appears and
+   disappears with the layer it explains and the parity tests strip it by the
+   same rule.
+   -------------------------------------------------------------------------- */
+
+.pc-pv-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--pc-border);
+  border-left: 3px solid var(--pc-violet);
+  border-radius: var(--pc-radius-sm, 6px);
+  background: var(--pc-surface-muted);
+  font-size: 12px;
+}
+
+.pc-pv-legend__title {
+  margin: 0;
+  font-weight: 640;
+  font-size: 12.5px;
+}
+
+.pc-pv-legend__description,
+.pc-pv-legend__bound {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+/* A bounded overlay says so in its own right, not as a footnote: a partial
+   overlay a reader believes is complete is worse than no overlay. */
+.pc-pv-legend__bound {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--pc-border-strong);
+  color: var(--pc-text);
+}
+
+.pc-pv-legend__list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--pc-text-muted);
+  line-height: 1.5;
+}
+
+/* The derivation word beside every annotation. Confidence is never a tint. */
+.pc-pv-overlay__derivation {
+  /* Spaced from the sentence it qualifies: the line is inline, so without
+     this the word runs straight into the last character of the detail. */
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Inspector chrome added by the explanation system
+   -------------------------------------------------------------------------- */
+
+.pc-inspector__crumbs {
+  min-width: 0;
+  flex-basis: 100%;
+}
+
+.pc-inspector__crumblist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__crumb + .pc-inspector__crumb::before {
+  content: '›';
+  padding-right: 6px;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__crumbbutton {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pc-inspector__derivation,
+.pc-inspector__derivationline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__derivationword {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pc-inspector__derivationphrase {
+  font-weight: 400;
+}
+
+/* An unanswered section is marked by a word and a dotted rule together. The
+   tint alone would be a claim carried by colour, and this is the section a
+   reader is most likely to be checking precisely because it is empty. */
+.pc-inspector__section--unanswered {
+  border-left: 2px dotted var(--pc-border-strong);
+  padding-left: 8px;
+}
+
+.pc-inspector__meaning {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-glossary {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border: 1px dotted var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm, 6px);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.pc-glossary__entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 8px;
+}
+
+.pc-glossary__term {
+  font-weight: 700;
+}
+
+.pc-glossary__definition {
+  margin: 0;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.pc-inspector__detaillabel {
+  font-weight: 640;
+  color: var(--pc-text);
+}
+
+.pc-inspector__detailvalue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pc-inspector__detailderivation {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pc-inspector__detaillink,
+.pc-inspector__detailbutton {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pc-inspector__limitations {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-inspector__code,
+.pc-source__code-name {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   The evidence chain and the source window's navigation
+   -------------------------------------------------------------------------- */
+
+.pc-chain {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.pc-chain__step {
+  overflow-wrap: anywhere;
+}
+
+.pc-chain__derivation {
+  padding-left: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pc-evidence__bar,
+.pc-evidence__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-evidence__step,
+.pc-evidence__copy,
+.pc-notice__action {
+  /* Comfortable for a thumb as well as a cursor: the inspector is a bottom
+     sheet on a phone, where these are the controls a reader uses most. */
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface-muted);
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pc-evidence__step[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pc-evidence__position {
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-evidence__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 11.5px;
+}
+
+.pc-evidence__role {
+  font-weight: 640;
+}
+
+.pc-evidence__location {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-source__relevance {
+  margin: 0;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pc-border);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-source__language {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-source__limitations {
+  margin: 0;
+  padding: 6px 10px 8px 26px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+/* Every line names itself for a screen reader, and the label is not drawn. */
+.pc-source__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A single minified line must wrap inside its window rather than stretching
+   the panel — a ten-thousand-character line is a normal thing to find in a
+   repository, and finding one should not break the page that displays it. */
+.pc-source__code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pc-source--absent {
+  padding: 8px 10px;
+}
+
+/* --------------------------------------------------------------------------
+   The inspector on a phone
+   --------------------------------------------------------------------------
+   Three columns squeezed into a phone are three unusable columns. The replica
+   already becomes the dominant surface at this width; the inspector becomes a
+   sheet along the bottom with its own scroll, so a reader can keep the element
+   they selected in view while they read about it.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .pc-pv-workspace__side[data-region='inspector'] {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    max-height: 62vh;
+    border-radius: var(--pc-radius-lg) var(--pc-radius-lg) 0 0;
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 18%);
+  }
+
+  .pc-pv-workspace__side[data-region='inspector'] .pc-pv-workspace__sidebody {
+    max-height: 52vh;
+    overflow: auto;
+    /* Momentum scrolling inside the sheet, and no scroll chaining out of it
+       into the page behind. */
+    overscroll-behavior: contain;
+  }
+
+  .pc-pv-legend {
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-pv-workspace__side[data-region='inspector'] {
+    scroll-behavior: auto;
+  }
+}
+/* --------------------------------------------------------------------------
+   Journeys
+   --------------------------------------------------------------------------
+   The storyboard is a grid the analysis computed, drawn with ordinary flow
+   layout and no canvas. Three consequences, all of them deliberate.
+
+   It reflows. A step card at 320px wide and a step card at 200% browser zoom
+   are the same card in a narrower column, not a scaled bitmap with the text
+   rendered unreadably small — which is what a canvas or an SVG viewport would
+   give at the same sizes.
+
+   It is selectable and searchable. A reader can find a control label with the
+   browser's own find, and copy a route out of a card.
+
+   And it never depends on colour. Every completeness, derivation and boundary
+   below is a word in the markup first; the tones here only make the words
+   easier to scan. The data attributes exist so a tone can follow the word, not
+   so the word can be dropped.
+   -------------------------------------------------------------------------- */
+
+.pc-journey-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pc-journey-figures {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.pc-journey-figures__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface-muted);
+}
+
+.pc-journey-figures__label {
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-figures__value {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 640;
+}
+
+/* ------------------------------------------------------------- catalogue */
+
+.pc-journey-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pc-journey-filters__label {
+  flex-basis: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-filters__input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.pc-journey-filters__submit,
+.pc-path-explorer__submit {
+  padding: 8px 16px;
+  border: 1px solid var(--pc-violet);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-violet);
+  color: var(--pc-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-journey-filter-group {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.pc-journey-filter-group__legend {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-filter-group__list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pc-journey-filter-group__option {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface);
+  font-size: 12.5px;
+  text-decoration: none;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-filter-group__option[data-active='true'] {
+  border-color: var(--pc-violet);
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  font-weight: 640;
+}
+
+.pc-journey-catalogue__summary,
+.pc-journey-catalogue__empty,
+.pc-journey-catalogue__more,
+.pc-journey-unavailable,
+.pc-journey-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-catalogue__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-journey-row {
+  padding: 14px 16px;
+  border: 1px solid var(--pc-border);
+  border-left-width: 4px;
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+}
+
+.pc-journey-row[data-completeness='BROKEN'] {
+  border-left-color: var(--pc-violet-strong);
+}
+
+.pc-journey-row[data-completeness='COMPLETE'] {
+  border-left-color: var(--pc-violet);
+}
+
+.pc-journey-row[data-open='true'] {
+  background: var(--pc-violet-soft);
+}
+
+.pc-journey-row__link {
+  font-size: 15px;
+  font-weight: 640;
+  color: inherit;
+}
+
+.pc-journey-row__facts {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 4px 16px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.pc-journey-row__fact {
+  display: flex;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.pc-journey-row__fact-label {
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-row__fact-value {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ storyboard */
+
+.pc-storyboard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.pc-storyboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pc-storyboard[data-orientation='HORIZONTAL'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pc-storyboard__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Without this a card's widest unbreakable token sets the column width. */
+  min-width: 0;
+  /*
+   * A storyboard reads as a sequence of cards, and a card the full width of a
+   * desktop workspace reads as a section. Capped so the path stays legible
+   * left to right as well as top to bottom.
+   */
+  max-width: 680px;
+}
+
+.pc-storyboard[data-orientation='HORIZONTAL'] .pc-storyboard__step {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.pc-storyboard__connector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0;
+  padding-left: 12px;
+  font-size: 13px;
+  border-left: 2px solid var(--pc-border-strong);
+}
+
+.pc-storyboard__connector[data-runtime='true'] {
+  border-left-style: dashed;
+}
+
+.pc-storyboard__connector-arrow {
+  font-weight: 700;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__connector-label {
+  font-weight: 600;
+  color: inherit;
+}
+
+.pc-storyboard__badge {
+  padding: 2px 8px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface-muted);
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__card {
+  min-width: 0;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  background: var(--pc-surface);
+  overflow: hidden;
+}
+
+.pc-storyboard__card[data-selected='true'] {
+  border-color: var(--pc-violet);
+  box-shadow: 0 0 0 2px var(--pc-violet-soft);
+}
+
+.pc-storyboard__card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-storyboard__card-order {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__card-title {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 640;
+}
+
+.pc-storyboard__card-route,
+.pc-storyboard__card-state,
+.pc-storyboard__card-derivation {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * The preview is a thumbnail, not an embedded page.
+ *
+ * It draws the real reconstruction — a second, simplified renderer would be a
+ * second place for the page contract to be interpreted, and the two would
+ * disagree — at a fixed logical width, scaled down. The fixed width is what
+ * makes it a thumbnail: a replica laid out at the card's own width reflows
+ * into something that is neither readable nor recognisable, and its longest
+ * unbreakable token then sets the card's minimum width, which at phone width
+ * gives the whole page a horizontal scrollbar.
+ *
+ * Nothing on the card depends on reading the thumbnail. The route, the state,
+ * the action that led here and the whole path in words all sit beside it, and
+ * the preview-size control enlarges it for a reader who wants more.
+ */
+.pc-storyboard__preview {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  padding: 12px 16px;
+  background: var(--pc-surface-sunken);
+}
+
+.pc-storyboard__preview-frame {
+  /*
+   * `zoom` rather than `transform: scale`, because a thumbnail has to reflow.
+   * A transform scales a fixed-width box and leaves it the same shape at every
+   * card width; zoom shrinks the layout and lets it lay out again, so the
+   * preview fills the card on a wide screen and narrows with it on a phone.
+   * Where `zoom` is not supported the replica renders at full size inside a
+   * clipped box — smaller preview, same page, nothing broken.
+   */
+  zoom: 0.45;
+  width: 100%;
+  /* Decoration: the card's own text is what a reader acts on. */
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * The replica draws whatever the page contained, including unbroken
+ * identifiers. Inside a thumbnail those must wrap rather than set the card's
+ * minimum width — that is what put a horizontal scrollbar on the whole page.
+ */
+.pc-storyboard__preview-frame * {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.pc-storyboard__preview[data-zoom='75'] { height: 150px; }
+.pc-storyboard__preview[data-zoom='75'] .pc-storyboard__preview-frame { zoom: 0.35; }
+.pc-storyboard__preview[data-zoom='125'] { height: 260px; }
+.pc-storyboard__preview[data-zoom='125'] .pc-storyboard__preview-frame { zoom: 0.6; }
+.pc-storyboard__preview[data-zoom='150'] { height: 320px; }
+.pc-storyboard__preview[data-zoom='150'] .pc-storyboard__preview-frame { zoom: 0.75; }
+
+/*
+ * Fit to view: a height the window decides, not a fixed percentage.
+ *
+ * This was a link labelled "Fit to view" that set 75% — the same thing as
+ * the 75% link beside it, and a promise the interface kept only on the
+ * window it was written on. Sized against the viewport, a whole step card
+ * and the connector under it stay on screen together at any window height,
+ * which is what somebody clicking "fit" is asking for. Bounded at both ends
+ * so a very short window does not collapse the preview to nothing and a very
+ * tall one does not give one card the whole page.
+ */
+.pc-storyboard__preview[data-zoom='FIT'] {
+  height: clamp(120px, 34vh, 420px);
+}
+
+.pc-storyboard__preview[data-zoom='FIT'] .pc-storyboard__preview-frame {
+  zoom: 0.4;
+}
+
+.pc-storyboard__preview-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  font-size: 11px;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__preview-absent {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--pc-border);
+}
+
+.pc-storyboard__card-evidence {
+  font-size: 12.5px;
+}
+
+.pc-storyboard__branches {
+  list-style: none;
+  margin: 0 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-storyboard__branch {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.pc-storyboard__branch-arrow {
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__branch[data-outcome='BROKEN'] .pc-storyboard__branch-label,
+.pc-storyboard__branch[data-outcome='UNRESOLVED'] .pc-storyboard__branch-label {
+  font-style: italic;
+}
+
+.pc-storyboard__ending {
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--pc-border-strong);
+  border-radius: var(--pc-radius-md);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-storyboard__text {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface-muted);
+}
+
+.pc-storyboard__text-summary {
+  font-size: 13px;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.pc-storyboard__text-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/*
+ * Limitation codes and route patterns appear verbatim in the text alternative
+ * and have no spaces to break at. Without this the longest of them sets the
+ * page's minimum width, and a reader on a phone gets a horizontal scrollbar
+ * over the one view that is supposed to work everywhere.
+ */
+.pc-storyboard__text-line,
+.pc-storyboard__branch-label,
+.pc-storyboard__connector-label,
+.pc-storyboard__ending,
+.pc-step-inspector__list > li,
+.pc-journey-row__name {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* -------------------------------------------------------- step inspector */
+
+.pc-step-inspector {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pc-step-inspector__section {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-step-inspector__term {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pc-text-muted);
+}
+
+.pc-step-inspector__definition {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.pc-step-inspector__expression code,
+.pc-step-inspector__ids {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-step-inspector__list,
+.pc-step-inspector__evidence {
+  list-style: disc;
+  margin: 4px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.pc-step-inspector__evidence-label {
+  font-weight: 600;
+}
+
+.pc-step-inspector__evidence-path {
+  display: block;
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-step-inspector__source-title {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 640;
+}
+
+/*
+ * A limitation code, kept beside the sentence that reads it.
+ *
+ * Set small and muted rather than hidden. The sentence is what the reader
+ * this product is for acts on; the code is what they quote in a bug report,
+ * and dropping it would make the interface unverifiable.
+ */
+.pc-step-inspector__code,
+.pc-journey-limitations__code {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-journey-limitations {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-journey-limitations__item {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-journey-limitations__sentence {
+  color: var(--pc-text);
+}
+
+.pc-step-inspector__derivation,
+.pc-step-inspector__reachability,
+.pc-step-inspector__branch-note {
+  color: var(--pc-text-muted);
+  font-size: 12.5px;
+}
+
+/* --------------------------------------------------------- path explorer */
+
+.pc-path-explorer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pc-path-explorer__field {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-path-explorer__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-path-explorer__input,
+.pc-path-explorer__select {
+  padding: 8px 10px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+}
+
+/*
+ * Said under the pickers, because a reader who cannot find their screen in
+ * the suggestions needs to know they can type it anyway before they conclude
+ * it is not there.
+ */
+.pc-path-explorer__hint {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-path-explorer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-path-explorer__answer,
+.pc-path-explorer__suggestions {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pc-path-explorer__answer-list,
+.pc-path-explorer__suggestions-list {
+  list-style: disc;
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.pc-path-explorer__suggestions-title {
+  margin: 0;
+  font-weight: 640;
+}
+
+@media (max-width: 720px) {
+  .pc-storyboard[data-orientation='HORIZONTAL'] {
+    flex-direction: column;
+  }
+
+  .pc-storyboard[data-orientation='HORIZONTAL'] .pc-storyboard__step {
+    flex-basis: auto;
+  }
+
+  .pc-storyboard__preview {
+    height: 150px;
+  }
+
+  .pc-journey-row__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-storyboard__card,
+.pc-journey-filter-group__option {
+    transition: none;
+  }
+}
+/* --------------------------------------------------------------------------
+   Routes: the context bar, the three views and the shared inspector
+   --------------------------------------------------------------------------
+   Three rules run through everything below.
+
+   No state is carried by colour. Every tint sits beside words that say the
+   same thing, because a reader checking whether a route is gated is exactly
+   the reader a colour-only badge fails.
+
+   Nothing scrolls the page sideways. Deep trees indent by a bounded amount and
+   then stop; the table scrolls inside its own container rather than pushing
+   the document wider, which is what makes 200% zoom usable.
+
+   Nothing needs a pointer. Every control is a link, a summary or a form
+   field, so the whole surface works from the keyboard before any script runs.
+   -------------------------------------------------------------------------- */
+
+.pc-context-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  background: var(--pc-surface);
+}
+
+.pc-context-bar__list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin: 0;
+}
+
+.pc-context-bar__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pc-context-bar__label {
+  font-size: 11.5px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-context-bar__value {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.pc-context-bar__value--mono {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.pc-context-bar__missing {
+  color: var(--pc-text-muted);
+  font-style: italic;
+}
+
+.pc-context-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ view tabs */
+
+.pc-view-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-view-tabs__tab {
+  display: inline-block;
+  padding: 8px 14px;
+  min-height: 44px;
+  line-height: 28px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.pc-view-tabs__tab--active {
+  border-color: var(--pc-violet);
+  /* The word as well as the treatment: the active tab is the current page. */
+  box-shadow: inset 0 -3px 0 var(--pc-violet);
+}
+
+/* -------------------------------------------------------------- controls */
+
+.pc-route-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pc-route-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-route-search__label {
+  font-size: 12.5px;
+  font-weight: 640;
+}
+
+.pc-route-search__input {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  font-size: 14px;
+}
+
+.pc-route-search__go {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.pc-route-search__help {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-route-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
+}
+
+.pc-route-filters__label {
+  padding: 0 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-route-filters__link {
+  display: inline-flex;
+  flex-direction: column;
+  min-height: 36px;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: 999px;
+  background: var(--pc-surface);
+  color: inherit;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.pc-route-filters__link--active {
+  border-color: var(--pc-violet);
+  font-weight: 680;
+}
+
+/* The tick is the non-colour half of "this filter is on". */
+.pc-route-filters__link--active::before {
+  content: '✓ ';
+}
+
+.pc-route-filters__meta {
+  font-size: 11px;
+  color: var(--pc-text-muted);
+}
+
+.pc-route-filters-disclosure > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 640;
+  padding: 8px 0;
+}
+
+.pc-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.pc-active-filters__label {
+  font-weight: 640;
+}
+
+.pc-active-filters__none {
+  color: var(--pc-text-muted);
+}
+
+.pc-active-filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-active-filters__chip,
+.pc-active-filters__clear {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--pc-border);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------- the tree */
+
+.pc-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 0;
+}
+
+.pc-route-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius-md);
+  min-width: 0;
+}
+
+.pc-route-row--branch {
+  background: var(--pc-surface-muted, rgba(127, 127, 127, 0.06));
+}
+
+.pc-route-row--selected {
+  border-color: var(--pc-violet);
+}
+
+/* The marker, not only the border: selection must survive a monochrome
+   rendering and a reader who cannot distinguish the tint. */
+.pc-route-row--selected .pc-route-cell__link::before {
+  content: '▶ ';
+}
+
+/* Indentation stops at eight levels. A deeper tree keeps nesting in the ARIA
+   level, which is what a screen reader announces, without ever widening the
+   page. */
+
+.pc-route-cell__link,
+.pc-route-cell__group {
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 620;
+}
+
+.pc-route-cell__path,
+.pc-route-cell__file {
+  font-family: var(--pc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-route-cell__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pc-route-cell__count,
+.pc-route-cell__why,
+.pc-route-cell__limits {
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--pc-border);
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: normal;
+}
+
+.pc-tag--gate { border-style: double; }
+.pc-tag--unknown { border-style: dashed; }
+.pc-tag--unresolved { border-style: dashed; font-style: italic; }
+.pc-tag--broken { border-style: dotted; font-weight: 680; }
+.pc-tag--not-in-url { border-style: dashed; }
+.pc-tag--layout { border-style: solid; }
+
+/* ------------------------------------------------------------ the table */
+
+.pc-table-scroll {
+  /* The table scrolls inside itself. The page never does. */
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.pc-route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pc-route-table th,
+.pc-route-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-route-table thead th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-text-muted);
+}
+
+.pc-route-table__row--selected {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: -2px;
+}
+
+.pc-sort-link {
+  color: inherit;
+}
+
+.pc-sort-link--active::after {
+  content: ' ↓';
+}
+
+/* At phone width the same table becomes one card per route. One markup, one
+   accessibility story; the narrow form is the one that otherwise rots. */
+@media (max-width: 720px) {
+  .pc-route-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .pc-route-table,
+  .pc-route-table tbody,
+  .pc-route-table tr,
+  .pc-route-table th,
+  .pc-route-table td {
+    display: block;
+    width: auto;
+  }
+
+  .pc-route-table tr {
+    margin-bottom: 12px;
+    padding: 8px;
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-md);
+  }
+
+  .pc-route-table td {
+    border-bottom: 0;
+    padding: 4px 6px;
+  }
+
+  .pc-route-table td::before {
+    content: attr(data-column) ': ';
+    font-size: 11px;
+    font-weight: 640;
+    color: var(--pc-text-muted);
+  }
+}
+
+/* ---------------------------------------------------------- the inspector */
+
+.pc-route-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pc-route-inspector__section {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-route-inspector__title {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.pc-route-inspector__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-route-inspector__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.pc-route-inspector__technical > summary {
+  margin-top: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-route-inspector__technical code {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.pc-route-inspector__truncated {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+/* ------------------------------------------------------------- glossary */
+
+.pc-term {
+  display: inline;
+}
+
+.pc-term__word {
+  display: inline;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  font-size: inherit;
+}
+
+.pc-term__hint {
+  display: inline-block;
+  margin-left: 3px;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  border: 1px solid var(--pc-border);
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.pc-term__definition {
+  display: block;
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--pc-border);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-term-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-term-note__label {
+  font-weight: 640;
+}
+
+.pc-term-note__definition::before {
+  content: ' — ';
+}
+
+/* ----------------------------------------------------------- paging, empty */
+
+.pc-route-paging {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.pc-route-paging__link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.pc-route-summary,
+.pc-route-total {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pc-empty--inline {
+  padding: 16px;
+  border: 1px dashed var(--pc-border);
+  border-radius: var(--pc-radius-md);
+}
+
+@media (max-width: 560px) {
+  .pc-route-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-route-row,
+  .pc-view-tabs__tab,
+  .pc-route-filters__link {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Overview: orientation
+   --------------------------------------------------------------------------
+   The summary reads as prose because it is prose — the one place this product
+   speaks in sentences rather than in fields. Everything under it is a count
+   that opens the routes behind it, so the tile's number is a link and the
+   label beside it carries the definition of the word it uses.
+   -------------------------------------------------------------------------- */
+
+.pc-summary__sentence {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.pc-summary__limitations {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-application-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.pc-application-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  min-width: 0;
+}
+
+.pc-application-list__name {
+  font-size: 13.5px;
+  font-weight: 660;
+  color: inherit;
+}
+
+.pc-application-list__name[aria-current='true']::before {
+  content: '▶ ';
+}
+
+.pc-application-list__meta {
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-overview-grid__count {
+  display: inline-block;
+  min-height: 32px;
+  color: inherit;
+}
+
+.pc-preview-tree {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-preview-tree__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--pc-border);
+  min-width: 0;
+}
+
+.pc-preview-tree__label {
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.pc-starting-points__group {
+  margin-bottom: 18px;
+}
+
+.pc-starting-points__title {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.pc-starting-points__explanation {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--pc-text-muted);
+  max-width: 68ch;
+}
+
+/* A secondary note under a cell's value is its own line. Run together with the
+   value it reads as part of it, which is how "/docs/[[...slug]]The extracted
+   pattern says…" happens. */
+.pc-route-cell__why,
+.pc-route-cell__count,
+.pc-route-cell__limits {
+  display: block;
+  margin-top: 2px;
+}
+
+/* A suggestion is a name, then its address, then the reason it is offered.
+   Left inline they run together — "Admin home/This is the address at the top
+   of the application" — and the reason stops reading as a separate claim. */
+.pc-list__main > .pc-route-cell__path,
+.pc-list__main > .pc-overview-grid__why {
+  display: block;
+  margin-top: 2px;
+}
+
+/*
+ * Which commit the journeys below describe.
+ *
+ * Above the figures rather than beside them: a reader meets what was
+ * analysed before they meet any claim about it, including the claim that
+ * there is nothing to show.
+ */
+.pc-journey-snapshot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+/*
+ * A reader's own words, marked as theirs.
+ *
+ * Set apart on purpose. Everything else on this page is either traced or
+ * declared, and a note typed into a browser is a third thing — it gets its
+ * own border and its own label so it can never be mistaken for either.
+ */
+.pc-saved-view {
+  border-left: 3px solid var(--pc-violet-on-soft, var(--pc-border-strong));
+  padding: 8px 0 8px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-saved-view__badge {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 640;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-muted);
+}
+
+.pc-saved-view__note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pc-saved-view__traced,
+.pc-saved-view__hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pc-text-muted);
+}
+
+.pc-saved-view__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pc-saved-view__field {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-saved-view__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+}
+
+.pc-saved-view__input,
+.pc-saved-view__textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+  resize: vertical;
+}
+
+.pc-saved-view__actions {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-saved-view__hint {
+  flex: 1 1 100%;
+}
+
+/*
+ * The storyboard on paper.
+ *
+ * Builder Only has no export pipeline to hang a download off, and inventing
+ *  one to satisfy "downloadable or printable" would be a second export
+ * surface with its own authorization story. Print is the one the browser
+ * already provides, so what it needs is for the page not to fight it: the
+ * controls a reader cannot use on paper go, the storyboard is not cut across
+ * a page break, and the text alternative is printed rather than folded away
+ * — on paper it is not an alternative, it is the caption.
+ */
+@media print {
+  .pc-storyboard-controls,
+.pc-journey-filters,
+.pc-path-explorer,
+.pc-saved-view__form,
+.pc-journey-catalogue__more {
+    display: none;
+  }
+
+  .pc-storyboard__step,
+  .pc-storyboard__card,
+  .pc-journey-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pc-storyboard[data-orientation='HORIZONTAL'] {
+    /* Paper is a column. A left-to-right board would run off the sheet. */
+    flex-direction: column;
+  }
+
+  .pc-storyboard__preview {
+    height: auto;
+    max-height: 240px;
+  }
+
+  .pc-storyboard__text[open],
+  .pc-storyboard__text {
+    display: block;
+  }
+
+  .pc-storyboard__text-list {
+    display: block;
+  }
+
+  .pc-storyboard__card-evidence {
+    /* A link that cannot be followed on paper still says where it went. */
+    text-decoration: none;
+  }
+}
+
+/* ==========================================================================
+   Gaps, reconciliation and duplication
+   ==========================================================================
+
+   The visual rules here are the product's rules made visible, and each one
+   exists because the natural thing to build says something the analysis did
+   not.
+
+   Nothing is carried by colour alone. Every classification, lifecycle state
+   and comparison outcome is a word in the markup; the `data-*` attributes let
+   a tone follow the word, never replace it. A reader who cannot distinguish
+   red from amber reads exactly the same page.
+
+   The palette is deliberately quiet. A wall of red cards teaches somebody that
+   this page is alarming rather than that anything in particular is wrong, and
+   the first thing they learn to do with an alarming page is close it. Only a
+   confirmed defect gets the critical tone; everything else sits in neutral or
+   in the soft accent, which is what "worth reviewing" and "worth knowing"
+   actually look like.
+   ========================================================================== */
+
+.pc-gap-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.pc-gap-count {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  padding: 12px 14px;
+  background: var(--pc-surface-muted);
+}
+
+.pc-gap-count__label {
+  font-size: 0.82rem;
+  color: var(--pc-text-muted);
+  margin: 0 0 4px;
+}
+
+.pc-gap-count__value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  color: var(--pc-text);
+}
+
+/* A count that could not be established is a sentence, never a zero. It is
+   sized down because it is prose, and a 1.5rem paragraph reads as a shout. */
+.pc-gap-count__unavailable {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-count__reason {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--pc-text-subtle);
+  margin-top: 4px;
+}
+
+.pc-gap-note {
+  font-size: 0.86rem;
+  color: var(--pc-text-muted);
+  margin: 12px 0;
+  line-height: 1.55;
+}
+
+.pc-gap-note[data-coverage='PARTIAL'],
+.pc-gap-note[data-coverage='UNAVAILABLE'] {
+  border-left: 3px solid var(--pc-warning);
+  padding-left: 12px;
+}
+
+.pc-gap-empty {
+  font-size: 0.9rem;
+  color: var(--pc-text-muted);
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+/* ------------------------------------------------------------------- tabs */
+
+.pc-gap-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.pc-gap-tab {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface);
+  color: var(--pc-text-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.pc-gap-tab[data-active='true'] {
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  border-color: var(--pc-violet-on-soft);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------- filtering */
+
+.pc-gap-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.pc-gap-search__label {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-search__input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-surface);
+  color: var(--pc-text);
+  font: inherit;
+}
+
+.pc-gap-search__submit,
+.pc-gap-annotate__submit {
+  padding: 8px 16px;
+  border: 1px solid var(--pc-violet-on-soft);
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-gap-facet {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.pc-gap-facet__legend {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pc-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pc-gap-facet__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.pc-gap-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface);
+  color: var(--pc-text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+/* The selected chip is bold as well as tinted. Weight survives a monochrome
+   screen; tint does not. */
+.pc-gap-chip[data-active='true'] {
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  border-color: var(--pc-violet-on-soft);
+  font-weight: 650;
+}
+
+.pc-gap-chip__count {
+  color: var(--pc-text-subtle);
+}
+
+.pc-gap-count-line {
+  font-size: 0.86rem;
+  color: var(--pc-text-muted);
+  margin: 0 0 16px;
+}
+
+/* ------------------------------------------------------------- the findings */
+
+.pc-gap-group {
+  margin: 0 0 28px;
+}
+
+.pc-gap-group__heading {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  color: var(--pc-text);
+}
+
+.pc-gap-group__count {
+  color: var(--pc-text-subtle);
+  font-weight: 400;
+}
+
+.pc-gap-group__purpose {
+  font-size: 0.84rem;
+  color: var(--pc-text-muted);
+  margin: 0 0 12px;
+}
+
+.pc-gap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pc-gap-row {
+  border: 1px solid var(--pc-border);
+  border-left: 4px solid var(--pc-neutral);
+  border-radius: var(--pc-radius-md);
+  padding: 14px 16px;
+  background: var(--pc-surface);
+}
+
+/* The one tone that means "act on this". Everything else stays neutral so
+   that this one still means something when a reader sees it. */
+.pc-gap-row[data-classification='CONFIRMED_DEFECT'] {
+  border-left-color: var(--pc-critical);
+}
+
+.pc-gap-row[data-classification='PROBABLE_CONCERN'] {
+  border-left-color: var(--pc-warning);
+}
+
+.pc-gap-row[data-classification='ANALYSIS_LIMITATION'] {
+  border-left-color: var(--pc-neutral);
+  border-left-style: dashed;
+}
+
+.pc-gap-row__title {
+  font-size: 0.98rem;
+  margin: 0 0 8px;
+}
+
+.pc-gap-row__title a {
+  color: var(--pc-text);
+  text-decoration: none;
+}
+
+.pc-gap-row__title a:hover,
+.pc-gap-row__title a:focus-visible {
+  text-decoration: underline;
+}
+
+.pc-gap-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.pc-gap-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-neutral-soft);
+  color: var(--pc-text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.pc-gap-badge[data-classification='CONFIRMED_DEFECT'] {
+  background: var(--pc-critical-soft);
+  color: var(--pc-critical);
+}
+
+.pc-gap-badge[data-classification='PROBABLE_CONCERN'] {
+  background: var(--pc-warning-soft);
+  color: var(--pc-text);
+}
+
+.pc-gap-badge[data-lifecycle='NEW'] {
+  background: var(--pc-action-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-gap-badge[data-lifecycle='RESOLVED'] {
+  background: var(--pc-ready-soft);
+  color: var(--pc-text);
+}
+
+.pc-gap-row__explanation {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--pc-text);
+}
+
+.pc-gap-row__impacts {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-row__limits {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-row__limits ul,
+.pc-gap-limits {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--pc-text-muted);
+  line-height: 1.55;
+}
+
+.pc-gap-pager {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------------------- the detail */
+
+.pc-gap-evidence {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.pc-gap-evidence__path {
+  font-family: var(--pc-font-mono);
+  font-size: 0.8rem;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-evidence__withheld {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gap-subjects,
+.pc-gap-annotation {
+  display: grid;
+  grid-template-columns: minmax(160px, auto) 1fr;
+  gap: 6px 16px;
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+
+.pc-gap-subjects dt,
+.pc-gap-annotation dt {
+  color: var(--pc-text-subtle);
+  font-weight: 600;
+}
+
+.pc-gap-subjects dd,
+.pc-gap-annotation dd {
+  margin: 0;
+}
+
+.pc-gap-annotation__orphan {
+  color: var(--pc-text-muted);
+}
+
+/* ------------------------------------------------------------- annotations */
+
+.pc-gap-annotate {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 640px;
+}
+
+.pc-gap-annotate__status {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.pc-gap-annotate__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.pc-gap-annotate__label {
+  font-size: 0.82rem;
+  color: var(--pc-text-muted);
+}
+
+.pc-gap-annotate__input,
+.pc-gap-annotate__textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-surface);
+  color: var(--pc-text);
+  font: inherit;
+}
+
+.pc-gap-annotate__submit {
+  justify-self: start;
+}
+
+/* ----------------------------------------------------------- reconciliation */
+
+.pc-recon {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  background: var(--pc-surface);
+}
+
+.pc-recon__title {
+  font-size: 0.96rem;
+  margin: 0 0 8px;
+}
+
+.pc-recon__status,
+.pc-recon__ambiguous,
+.pc-recon__empty {
+  font-size: 0.86rem;
+  color: var(--pc-text-muted);
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.pc-recon__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.pc-recon__caption {
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--pc-text-subtle);
+  padding-bottom: 8px;
+}
+
+.pc-recon__table th,
+.pc-recon__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-recon__table th {
+  color: var(--pc-text-subtle);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* A left edge for a row that disagrees, beside the word that already says so.
+   The word is the statement; this is only a way to find it in a long table. */
+.pc-recon__table tr[data-field-status='TYPE_CONFLICT'] td:first-child,
+.pc-recon__table tr[data-field-status='CONSTRAINT_CONFLICT'] td:first-child {
+  box-shadow: inset 3px 0 0 var(--pc-critical);
+}
+
+.pc-recon__table tr[data-field-status='MISSING_ON_BACKEND'] td:first-child,
+.pc-recon__table tr[data-field-status='MISSING_ON_FRONTEND'] td:first-child {
+  box-shadow: inset 3px 0 0 var(--pc-warning);
+}
+
+.pc-recon__table tr[data-field-status='RENAMED'] td:first-child {
+  box-shadow: inset 3px 0 0 var(--pc-action);
+}
+
+.pc-recon-cell__name {
+  font-family: var(--pc-font-mono);
+}
+
+.pc-recon-cell--absent,
+.pc-recon-cell__unknown {
+  color: var(--pc-text-subtle);
+  font-style: italic;
+}
+
+.pc-recon-cell__type,
+.pc-recon-cell__rules {
+  color: var(--pc-text-muted);
+}
+
+.pc-recon__outcome {
+  font-weight: 600;
+}
+
+.pc-recon__difference,
+.pc-recon__limit {
+  color: var(--pc-text-muted);
+}
+
+/* ------------------------------------------------------------- duplication */
+
+.pc-dup {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  background: var(--pc-surface);
+}
+
+/* Reuse is the good outcome, and it reads as one. A dashed neutral edge says
+   "this is here for information" rather than "this needs attention". */
+.pc-dup[data-classification='INTENTIONAL_REUSE'] {
+  border-left: 4px dashed var(--pc-ready);
+}
+
+.pc-dup[data-classification='EXACT_DUPLICATE'] {
+  border-left: 4px solid var(--pc-critical);
+}
+
+.pc-dup[data-classification='STRONG_DUPLICATE_CANDIDATE'] {
+  border-left: 4px solid var(--pc-warning);
+}
+
+.pc-dup__title {
+  font-size: 0.96rem;
+  margin: 0 0 8px;
+}
+
+.pc-dup__meaning,
+.pc-dup__confidence,
+.pc-dup__note,
+.pc-dup__routes,
+.pc-dup__evidence,
+.pc-dup__withheld,
+.pc-dup__links {
+  font-size: 0.85rem;
+  color: var(--pc-text-muted);
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.pc-dup__sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.pc-dup__side {
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm);
+  padding: 10px 12px;
+  background: var(--pc-surface-muted);
+  min-width: 0;
+}
+
+.pc-dup__name {
+  font-size: 0.88rem;
+  margin: 0 0 6px;
+}
+
+.pc-dup__outline {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.78rem;
+  color: var(--pc-text-muted);
+  max-height: 260px;
+  overflow: auto;
+}
+
+.pc-dup__outline code {
+  font-family: var(--pc-font-mono);
+  white-space: pre;
+}
+
+.pc-dup__facts {
+  display: grid;
+  grid-template-columns: minmax(180px, auto) 1fr;
+  gap: 6px 16px;
+  font-size: 0.86rem;
+  margin: 12px 0;
+}
+
+.pc-dup__facts dt {
+  color: var(--pc-text-subtle);
+  font-weight: 600;
+}
+
+.pc-dup__facts dd {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- coverage */
+
+.pc-gap-coverage {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.pc-gap-coverage__caption {
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--pc-text-subtle);
+  padding-bottom: 8px;
+}
+
+.pc-gap-coverage th,
+.pc-gap-coverage td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-gap-coverage thead th {
+  color: var(--pc-text-subtle);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pc-gap-coverage tr[data-coverage='UNAVAILABLE'] th[scope='row'] {
+  box-shadow: inset 3px 0 0 var(--pc-critical);
+}
+
+.pc-gap-coverage tr[data-coverage='PARTIAL'] th[scope='row'] {
+  box-shadow: inset 3px 0 0 var(--pc-warning);
+}
+
+/* ------------------------------------------------------------------ focus */
+
+.pc-gap-tab:focus-visible,
+.pc-gap-chip:focus-visible,
+.pc-gap-row__title a:focus-visible,
+.pc-gap-search__submit:focus-visible,
+.pc-gap-annotate__submit:focus-visible {
+  outline: 3px solid var(--pc-violet);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+@media (max-width: 720px) {
+  /* Side by side becomes one above the other. A two-column comparison at
+     phone width is two columns of one word each, which is not a comparison. */
+  .pc-dup__sides {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-gap-subjects,
+  .pc-gap-annotation,
+  .pc-dup__facts {
+    grid-template-columns: 1fr;
+    gap: 2px 0;
+  }
+
+  .pc-gap-subjects dt,
+  .pc-gap-annotation dt,
+  .pc-dup__facts dt {
+    margin-top: 8px;
+  }
+
+  /* The tables keep their structure and scroll, rather than being reflowed
+     into a list. A reconciliation row only means anything as a row. */
+  .pc-recon__table,
+  .pc-gap-coverage {
+    display: block;
+    overflow-x: auto;
+  }
+
+  
+}

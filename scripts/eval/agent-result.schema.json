@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blind Agent Handoff Result",
+  "type": "object",
+  "required": ["status", "findingIds", "filesChanged", "commandsRun", "summary"],
+  "properties": {
+    "status": {
+      "enum": ["fixed", "no_change_false_positive", "needs_human_review", "failed"]
+    },
+    "findingIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "filesChanged": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "commandsRun": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "repoName": "ai-rate-limit-wrapper-ambiguous",
+  "style": "AI route with a quota-looking wrapper that only logs",
+  "framework": "Next.js App Router",
+  "variation": "rate-limit-wrapper-ambiguous",
+  "nearMissType": "unsafe-wrapper-name",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "The wrapper name sounds like quota handling but does not visibly block before the provider call.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Prevents suppressing on wrapper-shaped code without guard evidence."
+}

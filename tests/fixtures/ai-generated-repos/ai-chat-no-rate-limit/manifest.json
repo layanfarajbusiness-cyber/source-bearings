@@ -1,0 +1,20 @@
+{
+  "repoName": "ai-chat-no-rate-limit",
+  "style": "Codex-style minimal AI route",
+  "framework": "Next.js App Router",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "Public AI endpoint calls an expensive model provider without a visible rate limit or quota guard.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Seeded vulnerable AI endpoint."
+}

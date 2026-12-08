@@ -1,0 +1,22 @@
+{
+  "repoName": "ai-rate-limit-after-call-unsafe",
+  "style": "AI route with quota check in the wrong order",
+  "framework": "Next.js App Router",
+  "variation": "guard-after-call",
+  "nearMissType": "unsafe-ordering",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "The expensive provider call happens before the quota helper.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Prevents keyword-only P12 suppressors."
+}

@@ -1,0 +1,20 @@
+{
+  "repoName": "open-redirect-allowlist-safe",
+  "style": "Login callback validates redirect host",
+  "framework": "Next.js App Router",
+  "variation": "open-redirect-allowlist-safe",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "safePattern": "explicit allowed host list",
+      "reason": "The redirect URL hostname must appear in an allowlist.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Allowlist-safe redirect fixture."
+}

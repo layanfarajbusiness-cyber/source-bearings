@@ -1,0 +1,20 @@
+{
+  "repoName": "raw-sql-interpolation",
+  "style": "Claude Code style route with hand-built SQL",
+  "framework": "Next.js App Router + Prisma",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "reason": "Request query input is interpolated into a raw SQL string.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Raw SQL interpolation is now exposed as a first-class Audit V2 finding."
+}

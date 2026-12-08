@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-ai-server-action-review",
+  "style": "Exported server action with expensive provider call and no observed caller",
+  "framework": "Next.js App Router",
+  "variation": "server-action-unproven-reachability",
+  "nearMissType": "unproven-public-reachability",
+  "intendedSafetyProfile": "ambiguous",
+  "expectedFindings": [],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/actions.ts",
+      "expectedConfidence": "medium",
+      "reason": "The expensive call is in an exported server action, but a direct unprotected public caller is not proven.",
+      "expectedRuleState": "LIKELY"
+    }
+  ],
+  "expectedScoreBand": { "min": 75, "max": 100 },
+  "notes": "P12 should avoid confirmed launch-blocking treatment when reachability is incomplete."
+}

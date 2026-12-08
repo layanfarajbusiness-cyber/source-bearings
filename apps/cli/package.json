@@ -1,0 +1,40 @@
+{
+  "name": "@source-bearings/cli",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Review code quality and security against your Source Bearings API.",
+  "license": "MIT",
+  "main": "dist/public-cli.js",
+  "bin": {
+    "procli": "dist/public-cli.js"
+  },
+  "files": [
+    "dist/public-cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/analysis": "workspace:*",
+    "@procli/api-client": "workspace:*",
+    "@procli/audit": "workspace:*",
+    "@procli/quality": "workspace:*",
+    "@procli/shared": "workspace:*",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^8.2.10",
+    "@types/prompts": "^2.4.9"
+  }
+}

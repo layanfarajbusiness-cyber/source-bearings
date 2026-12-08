@@ -1,0 +1,615 @@
+/* Styles for the `pc-*` components exported by `@procli/ui`. */
+
+/* ---------------------------------------------------------------- buttons */
+
+.pc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius-pill);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pc-button--sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.pc-button--md {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.pc-button--lg {
+  padding: 13px 24px;
+  font-size: 15px;
+}
+
+.pc-button:hover:not([aria-disabled='true']):not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pc-button:disabled,
+.pc-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.pc-button--primary {
+  background: var(--pc-yellow);
+  color: var(--pc-on-yellow);
+  box-shadow: var(--pc-shadow-sm);
+}
+.pc-button--primary:hover:not(:disabled) {
+  background: #c3e700;
+}
+
+.pc-button--secondary {
+  background: var(--pc-yellow-soft);
+  color: var(--pc-on-yellow);
+}
+:root[data-theme='dark'] .pc-button--secondary {
+  color: var(--pc-yellow);
+}
+
+.pc-button--onDark {
+  background: #ffffff;
+  color: #14141b;
+}
+.pc-button--onDark:hover:not(:disabled) {
+  background: #f0f0f4;
+}
+
+.pc-button--quiet {
+  background: var(--pc-surface);
+  border-color: var(--pc-border-strong);
+  color: var(--pc-text);
+}
+.pc-button--quiet:hover:not(:disabled) {
+  border-color: var(--pc-violet);
+  color: var(--pc-violet);
+}
+
+.pc-button--ghost {
+  background: transparent;
+  color: var(--pc-text-muted);
+  padding-inline: 8px;
+}
+.pc-button--ghost:hover:not(:disabled) {
+  color: var(--pc-violet);
+}
+
+.pc-button__icon {
+  display: inline-flex;
+}
+
+/* ------------------------------------------------------------------ cards */
+
+.pc-card {
+  background: var(--pc-surface);
+  border-radius: var(--pc-radius-xl);
+  border: 1px solid var(--pc-border);
+}
+
+.pc-card--comfortable {
+  padding: 24px;
+}
+.pc-card--compact {
+  padding: 16px;
+}
+.pc-card--raised {
+  box-shadow: var(--pc-shadow-md);
+  border-color: transparent;
+}
+.pc-card--outlined {
+  background: transparent;
+}
+
+.pc-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pc-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.pc-card__adornment {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text-subtle);
+}
+
+.pc-card__description {
+  margin-top: 4px;
+  max-width: 68ch;
+  color: var(--pc-text-muted);
+  font-size: 14px;
+}
+
+.pc-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pc-card__body {
+  margin-top: 18px;
+}
+
+/* ------------------------------------------------------------------- hero */
+
+.pc-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 40px 32px;
+  border-radius: var(--pc-radius-xl);
+  background: var(--pc-ink);
+  color: var(--pc-on-ink);
+  isolation: isolate;
+}
+
+.pc-hero__glow {
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.42), transparent 62%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pc-hero__content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.pc-hero__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.pc-hero__help {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: help;
+}
+
+.pc-hero__description {
+  margin-top: 14px;
+  max-width: 74ch;
+  color: var(--pc-on-ink-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pc-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pc-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.pc-hero__footer {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pc-ink-border);
+}
+
+/* ----------------------------------------------------------------- badges */
+
+.pc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--pc-radius-pill);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pc-badge--sm {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.pc-badge--md {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.pc-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pc-badge--critical {
+  background: var(--pc-critical-soft);
+  color: var(--pc-critical);
+}
+.pc-badge--warning {
+  background: var(--pc-warning-soft);
+  color: #b47309;
+}
+:root[data-theme='dark'] .pc-badge--warning {
+  color: var(--pc-warning);
+}
+.pc-badge--action {
+  background: var(--pc-action-soft);
+  color: var(--pc-violet-on-soft);
+}
+.pc-badge--ready {
+  background: var(--pc-ready-soft);
+  color: #15803d;
+}
+:root[data-theme='dark'] .pc-badge--ready {
+  color: #4ade80;
+}
+.pc-badge--neutral {
+  background: var(--pc-neutral-soft);
+  color: var(--pc-text-muted);
+}
+
+/* ------------------------------------------------------------ stat tiles */
+
+.pc-count--unknown {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--pc-text-subtle);
+}
+
+.pc-count__unit {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--pc-text-muted);
+}
+
+/* --------------------------------------------------------- meta and chips */
+
+.pc-meta--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+
+.pc-meta--stacked {
+  display: grid;
+  gap: 14px;
+}
+
+.pc-meta--inline .pc-meta__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pc-meta__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+}
+
+.pc-meta__value {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.pc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: var(--pc-radius-pill);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.pc-chip--neutral {
+  background: var(--pc-surface-muted);
+  color: var(--pc-text-muted);
+  border: 1px solid var(--pc-border);
+}
+
+.pc-chip--accent {
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-chip--inverse {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ------------------------------------------------------- empty and notice */
+
+.pc-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 56px 24px;
+}
+
+.pc-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-empty--caution .pc-empty__icon {
+  background: var(--pc-warning-soft);
+  color: #b47309;
+}
+
+.pc-empty__title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.pc-empty__description {
+  max-width: 56ch;
+  color: var(--pc-text-muted);
+}
+
+.pc-empty__caution {
+  max-width: 56ch;
+  padding: 10px 16px;
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-warning-soft);
+  color: #92600a;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+
+:root[data-theme='dark'] .pc-empty__caution {
+  color: var(--pc-warning);
+}
+
+.pc-empty__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.pc-notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+  border-radius: var(--pc-radius-lg);
+  border: 1px solid transparent;
+}
+
+/*
+ * A flex child will not shrink below its longest unbreakable word without
+ * this, and a notice's longest word is a limitation code — an unbroken
+ * seventy-character identifier. At phone width that pushed the notice wider
+ * than the viewport and gave the whole page a horizontal scrollbar.
+ */
+.pc-notice > * {
+  min-width: 0;
+}
+
+.pc-notice--warning {
+  background: var(--pc-warning-soft);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pc-notice--critical {
+  background: var(--pc-critical-soft);
+  border-color: rgba(225, 29, 100, 0.28);
+}
+
+.pc-notice__title {
+  font-weight: 650;
+  font-size: 14.5px;
+}
+
+.pc-notice__body {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-notice__meta {
+  margin-top: 6px;
+  font-family: var(--pc-font-mono);
+  font-size: 12px;
+  color: var(--pc-text-subtle);
+  /* Limitation codes are shown verbatim and have no spaces to break at. */
+  overflow-wrap: anywhere;
+}
+
+/* The subtle tint is tuned against the page background, not against a tinted
+   notice. On the critical and warning surfaces it falls to about 2.9:1, which
+   fails the contrast floor for exactly the line a reader needs most: the error
+   code they are about to quote to somebody. */
+.pc-notice--critical .pc-notice__meta,
+.pc-notice--warning .pc-notice__meta {
+  color: var(--pc-text-muted);
+}
+
+.pc-notice__actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+/* -------------------------------------------------------------- skeletons */
+
+.pc-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--pc-surface-muted) 25%,
+    var(--pc-surface-sunken) 37%,
+    var(--pc-surface-muted) 63%
+  );
+  background-size: 400% 100%;
+  animation: pc-shimmer 1.4s ease infinite;
+}
+
+@keyframes pc-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+.pc-account-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+/*
+ * Preview mode.
+ *
+ * The account bar becomes a full-width strip rather than a right-aligned
+ * cluster, because in preview mode it carries a warning that the deployment has
+ * no user authentication. That warning is only useful if it is impossible to
+ * overlook — including in a screenshot, where nothing else on the page says so.
+ */
+.pc-account-controls:has(.pc-preview-banner) {
+  background: var(--pc-warning-soft);
+  border-bottom: 1px solid var(--pc-warning);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.pc-preview-banner {
+  color: var(--pc-text);
+  flex: 1 1 20rem;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.pc-preview-identity {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pc-preview-identity label {
+  color: var(--pc-text-muted);
+  font-size: 0.8125rem;
+}
+
+.pc-preview-identity select {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm);
+  color: var(--pc-text);
+  font: inherit;
+  font-size: 0.875rem;
+  max-width: 22rem;
+  padding: 0.375rem 0.5rem;
+}
+
+.pc-preview-signin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+
+.pc-preview-signin input {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-sm);
+  color: var(--pc-text);
+  font: inherit;
+  padding: 0.625rem 0.75rem;
+}
+
+.pc-preview-signin input[aria-invalid='true'] {
+  border-color: var(--pc-critical);
+}
+
+.pc-preview-signin button {
+  align-self: flex-start;
+}
+
+.pc-form-error {
+  color: var(--pc-critical);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/*
+ * The server's verbatim explanation, under the curated sentence.
+ *
+ * Monospace and dimmed: it is a report from a machine, not prose written for
+ * this page, and it can be long. Wrapping rather than truncating matters —
+ * truncation here would hide the one variable name the reader needs.
+ */
+.pc-notice__detail {
+  color: var(--pc-text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

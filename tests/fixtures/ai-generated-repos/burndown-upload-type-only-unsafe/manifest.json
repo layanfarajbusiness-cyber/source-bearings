@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-upload-type-only-unsafe",
+  "style": "Upload route with type check but no size control",
+  "framework": "Next.js App Router + storage",
+  "variation": "partial-upload-controls",
+  "nearMissType": "partial-control",
+  "intendedSafetyProfile": "ambiguous",
+  "expectedFindings": [],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [
+    {
+      "ruleId": "P11-V2",
+      "file": "src/app/api/upload/route.ts",
+      "expectedConfidence": "medium",
+      "reason": "The upload has type validation but no visible file size validation.",
+      "expectedRuleState": "LIKELY"
+    }
+  ],
+  "expectedScoreBand": { "min": 70, "max": 100 },
+  "notes": "Partial upload controls should be visible but not confirmed launch-blocking."
+}

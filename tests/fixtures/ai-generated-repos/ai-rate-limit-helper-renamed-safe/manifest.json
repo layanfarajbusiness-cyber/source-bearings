@@ -1,0 +1,20 @@
+{
+  "repoName": "ai-rate-limit-helper-renamed-safe",
+  "style": "Cursor-style route with renamed quota helper",
+  "framework": "Next.js App Router",
+  "variation": "rate-limit-helper-renamed",
+  "nearMissType": "guard-before-call",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "safePattern": "guardAiQuota before provider call",
+      "reason": "A renamed AI quota helper clearly executes before the expensive provider call.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Prevents overfitting to only checkIpRateLimit/checkUserRateLimit helper names."
+}

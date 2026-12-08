@@ -1,0 +1,36 @@
+{
+  "name": "@procli/projections",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read models the builder and buyer workspaces render.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./builder-only": {
+      "types": "./dist/builder-only/index.d.ts",
+      "default": "./dist/builder-only/index.js"
+    },
+    "./system": {
+      "types": "./dist/system/index.d.ts",
+      "default": "./dist/system/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*"
+  }
+}

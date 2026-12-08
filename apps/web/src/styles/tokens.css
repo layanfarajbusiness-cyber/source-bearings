@@ -1,0 +1,113 @@
+/*
+ * Design tokens for the Procli workspace.
+ *
+ * Mirrors `packages/ui/src/tokens`. Components in `@procli/ui` emit `pc-*`
+ * class names and read everything visual from these custom properties, which
+ * is what lets the same markup render in both themes.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --pc-lime: #d7fe03;
+  --pc-green: #83af3b;
+  --pc-black: #000000;
+  --pc-fog: #f5f5f8;
+  --pc-white: #ffffff;
+
+  /* Surfaces */
+  --pc-canvas: #ffffff;
+  --pc-surface: #ffffff;
+  --pc-surface-muted: var(--pc-fog);
+  --pc-surface-sunken: #ebedf0;
+  --pc-border: #dedee4;
+  --pc-border-strong: #b8b8c2;
+
+  /* Dark chrome — sidebar, top bar and hero keep the same ink in both themes */
+  --pc-ink: var(--pc-black);
+  --pc-ink-raised: #1c1c1f;
+  --pc-ink-border: rgba(255, 255, 255, 0.08);
+  --pc-on-ink: #ffffff;
+  --pc-on-ink-muted: #b8b8c2;
+
+  /* Text */
+  --pc-text: var(--pc-black);
+  --pc-text-muted: #484850;
+  --pc-text-subtle: #55555f;
+
+  /* Accents. The existing violet token names remain part of the shared CSS contract. */
+  --pc-violet: #49691c;
+  --pc-on-accent: #ffffff;
+  --pc-violet-strong: #354c14;
+  --pc-violet-soft: #e9f1dc;
+  --pc-violet-on-soft: #3e5b16;
+  --pc-yellow: var(--pc-lime);
+  --pc-yellow-soft: #eefcb2;
+  --pc-on-yellow: #1a1a12;
+
+  /* Status */
+  --pc-critical: #e11d64;
+  --pc-critical-soft: #fde7ef;
+  --pc-warning: #f59e0b;
+  --pc-warning-soft: #fef3d8;
+  --pc-action: #49691c;
+  --pc-action-soft: #e9f1dc;
+  --pc-ready: #22c55e;
+  --pc-ready-soft: #dcfce9;
+  --pc-neutral: #8b8b99;
+  --pc-neutral-soft: #eeeef2;
+
+  /* Shape */
+  --pc-radius-sm: 8px;
+  --pc-radius-md: 12px;
+  --pc-radius-lg: 16px;
+  --pc-radius-xl: 22px;
+  --pc-radius-pill: 999px;
+
+  /* Elevation */
+  --pc-shadow-sm: 0 1px 2px rgba(16, 16, 20, 0.05);
+  --pc-shadow-md: 0 6px 20px rgba(16, 16, 20, 0.07);
+  --pc-shadow-lg: 0 18px 44px rgba(16, 16, 20, 0.1);
+
+  /* Layout */
+  --pc-sidebar-width: 274px;
+  --pc-topbar-height: 76px;
+  --pc-page-gutter: 28px;
+
+  --pc-font: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --pc-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --pc-canvas: #101012;
+  --pc-surface: #1c1c20;
+  --pc-surface-muted: #24242a;
+  --pc-surface-sunken: #17171b;
+  --pc-border: #393940;
+  --pc-border-strong: #50505a;
+
+  --pc-text: #f3f3f6;
+  --pc-text-muted: #a2a2b0;
+  --pc-text-subtle: #7e7e8d;
+
+  --pc-violet: #aacc6f;
+  --pc-on-accent: var(--pc-black);
+  --pc-violet-soft: #2e3d1c;
+  --pc-violet-on-soft: #d7e8ba;
+  --pc-yellow-soft: #3b3312;
+
+  --pc-critical-soft: #3a1024;
+  --pc-warning-soft: #3a2a0d;
+  --pc-action: #aacc6f;
+  --pc-action-soft: #2e3d1c;
+  --pc-ready-soft: #0f2f1e;
+  --pc-neutral-soft: #22222c;
+
+  --pc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pc-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --pc-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+}

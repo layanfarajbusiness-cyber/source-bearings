@@ -1,0 +1,26 @@
+{
+  "name": "@procli/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Analysis, projection, verification, export and notification workers.",
+  "license": "MIT",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false",
+    "dev": "ts-node -r tsconfig-paths/register --project tsconfig.json src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@procli/analysis": "workspace:*",
+    "@procli/application": "workspace:*",
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*",
+    "@procli/github": "workspace:*",
+    "@procli/observability": "workspace:*",
+    "@procli/persistence": "workspace:*",
+    "@procli/projections": "workspace:*",
+    "@procli/shared": "workspace:*"
+  }
+}

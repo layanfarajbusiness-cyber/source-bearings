@@ -1,0 +1,620 @@
+<div class="pc-page pc-rw pc-df">
+<header class="pc-rw-header">
+<div class="pc-rw-header__text">
+<h1 class="pc-rw-header__title">Data Flow</h1>
+<p class="pc-rw-header__description">One input or output at a time, followed through parsing, validation, transformation, storage and rendered output.</p>
+</div>
+</header>
+<section class="pc-context-bar" aria-label="What was analysed">
+<dl class="pc-context-bar__list">
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Repository</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Branch</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Commit</dt>
+<dd class="pc-context-bar__value pc-context-bar__value--mono">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Snapshot</dt>
+<dd class="pc-context-bar__value pc-context-bar__value--mono">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Analysed at</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+</dl>
+<div class="pc-context-bar__status pc-notice pc-notice--warning" role="status">
+<span class="pc-notice__title">Snapshot details unavailable</span> <span class="pc-notice__body">Source Bearings could not read which commit this analysis describes, so nothing here can be pinned to one. What is shown below still comes from an analysis; which one is not established.</span>
+</div>
+<p class="pc-context-bar__actions">
+<a class="pc-route-filters__link" href="/understand/workspace/prj_1/data-flow">Check again</a>
+</p>
+</section>
+<section class="pc-flow-overview pc-df-overview" aria-labelledby="pc-flow-overview-title">
+<p class="pc-df-coverage" data-state="AVAILABLE" role="status">
+<span class="pc-df-coverage__title" id="pc-flow-overview-title">Data flow was traced for this commit</span> <span class="pc-df-coverage__body">Every starting point Source Bearings found was followed as far as the source allows. Where a trail stops, the step says so.</span>
+</p>
+<dl class="pc-flow-figures">
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Inputs tracked</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">11</span>
+</dd>
+</div>
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Checks on values</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">5</span>
+</dd>
+</div>
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Changes to values</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">19</span>
+</dd>
+</div>
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Places data is kept</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">3</span>
+</dd>
+</div>
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Calls leaving the application</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">2</span>
+</dd>
+</div>
+<div class="pc-flow-figure">
+<dt class="pc-flow-figure__label">Complete traces</dt>
+<dd class="pc-flow-figure__value">
+<span class="pc-count">3</span>
+</dd>
+</div>
+</dl>
+<details class="pc-df-figures">
+<summary class="pc-df-figures__summary">All figures</summary>
+<div class="pc-df-figures__groups">
+<div class="pc-df-figures__group">
+<p class="pc-df-figures__title">What enters</p>
+<dl class="pc-df-figures__list">
+<div class="pc-df-figures__row">
+<dt>Inputs tracked</dt>
+<dd>
+<span class="pc-count">11</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Forms</dt>
+<dd>
+<span class="pc-count">1</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Server functions</dt>
+<dd>
+<span class="pc-count">1</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Endpoints</dt>
+<dd>
+<span class="pc-count">3</span>
+</dd>
+</div>
+</dl>
+</div>
+<div class="pc-df-figures__group">
+<p class="pc-df-figures__title">What happens to it</p>
+<dl class="pc-df-figures__list">
+<div class="pc-df-figures__row">
+<dt>Checks on values</dt>
+<dd>
+<span class="pc-count">5</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Changes to values</dt>
+<dd>
+<span class="pc-count">19</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Services reached</dt>
+<dd>
+<span class="pc-count">2</span>
+</dd>
+</div>
+</dl>
+</div>
+<div class="pc-df-figures__group">
+<p class="pc-df-figures__title">Where it ends up</p>
+<dl class="pc-df-figures__list">
+<div class="pc-df-figures__row">
+<dt>Places data is kept</dt>
+<dd>
+<span class="pc-count">3</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Reads</dt>
+<dd>
+<span class="pc-count">3</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Writes</dt>
+<dd>
+<span class="pc-count">2</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Deletes</dt>
+<dd>
+<span class="pc-count">2</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Calls leaving the application</dt>
+<dd>
+<span class="pc-count">2</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Work continuing afterwards</dt>
+<dd>
+<span class="pc-count">1</span>
+</dd>
+</div>
+</dl>
+</div>
+<div class="pc-df-figures__group">
+<p class="pc-df-figures__title">How complete the traces are</p>
+<dl class="pc-df-figures__list">
+<div class="pc-df-figures__row">
+<dt>Complete traces</dt>
+<dd>
+<span class="pc-count">3</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Partial traces</dt>
+<dd>
+<span class="pc-count">3</span>
+</dd>
+</div>
+<div class="pc-df-figures__row">
+<dt>Traces with no end point</dt>
+<dd>
+<span class="pc-count">0</span>
+</dd>
+</div>
+</dl>
+</div>
+</div>
+</details>
+</section>
+<section class="pc-df-catalogue" aria-labelledby="pc-df-catalogue-title">
+<h2 class="pc-visually-hidden" id="pc-df-catalogue-title">Flow catalogue</h2>
+<div class="pc-rw-toolbar pc-df-toolbar" role="search">
+<form class="pc-flow-filters pc-df-search" method="get" action="/understand/workspace/prj_1/data-flow">
+<label class="pc-df-search__field pc-df-search__field--main">
+<span class="pc-visually-hidden">Search flows</span>
+<span class="pc-df-search__icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<circle cx="11" cy="11" r="7">
+</circle>
+<path d="m20 20-3.5-3.5">
+</path>
+</svg>
+</span>
+<input type="search" name="q" placeholder="Search flows by name, route or entity" value=""/>
+</label>
+<label class="pc-df-search__field">
+<span class="pc-visually-hidden">Route contains</span>
+<input type="text" name="route" placeholder="Route contains, e.g. /checkout" value=""/>
+</label>
+<button class="pc-df-search__go">Apply</button>
+</form>
+<details class="pc-rw-menu">
+<summary class="pc-rw-menu__trigger">
+<span class="pc-rw-menu__label">Completeness:</span> Any</summary>
+<div class="pc-rw-menu__panel">
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Completeness</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?state=COMPLETE">Complete</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?state=PARTIAL">Partial</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?state=UNRESOLVED">No end point</a>
+</fieldset>
+</div>
+</details>
+<details class="pc-rw-menu">
+<summary class="pc-rw-menu__trigger">Filters</summary>
+<div class="pc-rw-menu__panel pc-rw-menu__panel--wide">
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Starts from</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?start=FORM">A form</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?start=PAGE_LOAD">A page loading</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?start=ROUTE_HANDLER">A request handler</a>
+</fieldset>
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Ends at</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=ASYNCHRONOUS_CONTINUATION">Continues in the background</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=ERROR_OUTPUT">Ends in an error</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=EXTERNAL_SIDE_EFFECT">Sent to another system</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=PERSISTED_SIDE_EFFECT">Stored</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=REDIRECT">Sends the person elsewhere</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=SERVER_RESPONSE">Sent back by the server</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?terminal=UNKNOWN_OUTCOME">Outcome not established</a>
+</fieldset>
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Includes operation</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=CACHE_DELETE">Clearing a cache</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=CALCULATION">Working a value out</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=CONFIGURATION_INPUT">A configuration value</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=DATABASE_CREATE">Storing new data</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=DATABASE_READ">Reading stored data</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=DESERIALIZATION">Turning text back into a record</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=EXTERNAL_API_CALL">Calling another company’s API</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=EXTERNAL_BOUNDARY">The edge of what Procli can read</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=FORMATTING">Presenting a value differently</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=FUNCTION_CALL">Handing the value to some code</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=MAPPING">Converting every item</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=NORMALIZATION">Tidying the value up</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=OBJECT_CONSTRUCTION">Building a record from values</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=OBJECT_MERGE">Merging records together</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=PARSING">Reading a value as another type</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=QUEUE_PUBLISH">Queueing work for later</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=REDIRECT_RESULT">Sending the person to another page</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=REQUEST_BODY">The body of the request</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=REQUEST_HEADER">A request header</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=RETURNED_RESPONSE">The answer sent back</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=SEARCH_PARAMETER">A value taken from the query string</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=SERIALIZATION">Turning a record into text</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=SERVICE_CALL">Handing the value to a service</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=UNRESOLVED_TRANSFORMATION">Something Procli could not follow</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=USER_INPUT">Something a person typed</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?operation=VALIDATION">A check on the value</a>
+</fieldset>
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Touches</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?store=orders">orders</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?store=orders%3Alist">orders:list</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?store=reports">reports</a>
+</fieldset>
+<fieldset class="pc-flow-filters__group">
+<legend class="pc-flow-filters__legend">Only show</legend>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?external=1">Leaves the application</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?async=1">Continues in the background</a>
+<a class="pc-flow-filters__option" aria-pressed="false" role="button" href="/understand/workspace/prj_1/data-flow?unresolved=1">Has an unresolved step</a>
+</fieldset>
+</div>
+</details>
+<div class="pc-rw-toolbar__actions">
+<details class="pc-rw-menu pc-df-menu--end">
+<summary class="pc-rw-menu__trigger">
+<span class="pc-rw-menu__label">Sort:</span> Completeness</summary>
+<div class="pc-rw-menu__panel" role="group" aria-label="Sort flows">
+<a class="pc-df-menu__option" href="/understand/workspace/prj_1/data-flow" aria-current="true">Completeness</a>
+<a class="pc-df-menu__option" href="/understand/workspace/prj_1/data-flow?sort=name">Name</a>
+<a class="pc-df-menu__option" href="/understand/workspace/prj_1/data-flow?sort=steps">Most steps</a>
+<a class="pc-df-menu__option" href="/understand/workspace/prj_1/data-flow?sort=fields">Most fields</a>
+<a class="pc-df-menu__option" href="/understand/workspace/prj_1/data-flow?sort=unresolved">Most unresolved</a>
+</div>
+</details>
+</div>
+</div>
+<div class="pc-df-status">
+<p class="pc-flow-catalogue__count" role="status">Showing 1–6 of 6 traced flows.</p>
+</div>
+<div class="pc-rw-panel pc-df-table">
+<table class="pc-flow-table">
+<caption class="pc-visually-hidden">Traced data flows. Each row names where the data starts, where it ends, how many steps and fields it covers, and how complete the trace is.</caption>
+<thead>
+<tr>
+<th scope="col">Flow</th>
+<th scope="col">From → to</th>
+<th scope="col">Steps</th>
+<th scope="col">Fields</th>
+<th scope="col">Completeness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6">Form on /checkout submitting to createOrder</a>
+<span class="pc-flow-table__meta">Storefront · /checkout · 2 branches · 0 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>Amount and 4 more</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>A value is returned to the caller and 8 more</span>
+</td>
+<td class="pc-df-table__num">28<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">17<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="COMPLETE">Complete</span>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_ca993bea">GET /api/orders</a>
+<span class="pc-flow-table__meta">Storefront · /api/orders · 0 branches · 0 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>header.x-customer-email</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>A value is returned to the caller and 1 more</span>
+</td>
+<td class="pc-df-table__num">5<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">2<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="COMPLETE">Complete</span>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_1db61fe4">POST /api/orders</a>
+<span class="pc-flow-table__meta">Storefront · /api/orders · 2 branches · 0 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>body</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>The server sends a response and 5 more</span>
+</td>
+<td class="pc-df-table__num">13<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">12<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="COMPLETE">Complete</span>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_a59c7205">Loading /checkout/confirmation</a>
+<span class="pc-flow-table__meta">Storefront · /checkout/confirmation · 0 branches · 0 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>searchParams and 1 more</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>A value is returned to the caller and 1 more</span>
+</td>
+<td class="pc-df-table__num">6<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">3<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="PARTIAL">Partial</span>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_c71bbf2a">POST /api/reports</a>
+<span class="pc-flow-table__meta">Storefront · /api/reports · 0 branches · 1 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>body</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>The trail stops at a library boundary and 1 more</span>
+</td>
+<td class="pc-df-table__num">5<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">4<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="PARTIAL">Partial</span>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a class="pc-flow-table__link" href="/understand/workspace/prj_1/data-flow?flow=dff_7435e471">POST /api/tree</a>
+<span class="pc-flow-table__meta">Storefront · /api/tree · 2 branches · 1 unresolved</span>
+</th>
+<td class="pc-df-table__path">
+<span>body</span>
+<span class="pc-df-table__arrow" aria-hidden="true">→</span>
+<span class="pc-visually-hidden"> to </span>
+<span>A value is returned to the caller and 2 more</span>
+</td>
+<td class="pc-df-table__num">9<span class="pc-visually-hidden pc-df-table__unit"> steps</span>
+</td>
+<td class="pc-df-table__num">4<span class="pc-visually-hidden pc-df-table__unit"> fields</span>
+</td>
+<td>
+<span class="pc-flow-state" data-state="PARTIAL">Partial</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<div class="pc-df-reference">
+<details class="pc-rw-panel pc-df-reference__panel">
+<summary class="pc-df-reference__summary">
+<h2 class="pc-df-reference__title">What these words mean</h2>
+<span class="pc-df-reference__hint">Every term this page uses that is not ordinary English.</span>
+</summary>
+<dl class="pc-flow-glossary">
+<div class="pc-flow-glossary__row" id="glossary-validation">
+<dt>validation</dt>
+<dd>A check the source performs on a value before using it — that an email looks like an email, that a number is positive. Procli can say the source defines and calls a check; it cannot say the check ran.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-transformation">
+<dt>transformation</dt>
+<dd>Any change the source makes to a value on its way through: trimming spaces, converting text to a number, renaming a field.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-handler">
+<dt>handler</dt>
+<dd>The piece of code the framework runs when a request arrives at a particular address.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-service">
+<dt>service</dt>
+<dd>A module the application calls to do a job, rather than one tied to a single page or address.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-entity">
+<dt>entity</dt>
+<dd>A kind of record the application stores — orders, customers, invoices. Usually one table or collection.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-database-write">
+<dt>database write</dt>
+<dd>The source changing stored data: creating a record, updating one, or deleting one. Distinct from reading data, which changes nothing.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-serialization">
+<dt>serialization</dt>
+<dd>Turning a record into text so it can be sent somewhere or stored. Turning it back is deserialization.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-asynchronous">
+<dt>asynchronous</dt>
+<dd>Work that continues after the person has already been given an answer — a queued job, a background task. It is drawn in its own lane because it is not part of the request that started it.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-external-integration">
+<dt>external integration</dt>
+<dd>Another company’s system the application calls. Procli reads that the call is made; it never makes the call.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-upstream">
+<dt>upstream</dt>
+<dd>Where a value came from — the steps before the one you are looking at.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-downstream">
+<dt>downstream</dt>
+<dd>Where a value goes — the steps after the one you are looking at.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-proven">
+<dt>proven</dt>
+<dd>The source states this directly, and Procli can point at the exact lines that state it.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-resolved">
+<dt>resolved</dt>
+<dd>Procli worked this out by following references within the analysed source, rather than reading it in one place.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-inferred">
+<dt>inferred</dt>
+<dd>Procli reached this from a convention the framework defines rather than from something written in the repository.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-unknown">
+<dt>unknown</dt>
+<dd>Not established. It does not mean there is nothing there — it means this analysis could not determine what is.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-broken">
+<dt>broken</dt>
+<dd>The source refers to something that is missing or contradicts itself. This is a finding about the repository, not about the analysis.</dd>
+</div>
+</dl>
+</details>
+<details class="pc-rw-panel pc-df-reference__panel">
+<summary class="pc-df-reference__summary">
+<h2 class="pc-df-reference__title">What Source Bearings can follow</h2>
+<span class="pc-df-reference__hint">A library on this list is one Source Bearings reads. A library that is not on it is shown as a boundary the trail stops at — which is a statement about this analysis, not about the application.</span>
+</summary>
+<div class="pc-df-reference__matrix">
+<section class="pc-flow-matrix" aria-label="Forms">
+<h3>Forms</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>React Hook Form</dt>
+<dd>Recognises `register(&lt;name&gt;)` as binding a form field, and a resolver as delegating validation to a schema.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Checking values">
+<h3>Checking values</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Valibot</dt>
+<dd>Recognises `parse` and `safeParse` as validation and names the schema.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Yup</dt>
+<dd>Recognises `validate` and `validateSync` as validation and names the schema.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Zod</dt>
+<dd>Recognises `parse` and `safeParse` as validation, names the schema, and reads the field rules of an object schema declared in the snapshot.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Databases">
+<h3>Databases</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Drizzle ORM</dt>
+<dd>Reads `insert`/`select`/`update`/`delete` builder chains, the table they name, and the fields in a literal `values` or `set` argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Knex</dt>
+<dd>Reads `insert`, `select`, `update` and `del` on a table named by a string literal.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Mongoose</dt>
+<dd>Reads model-level `find`, `findOne`, `create`, `updateOne`, `deleteOne` and `deleteMany`, and the fields in a literal document argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Prisma</dt>
+<dd>Reads `&lt;model&gt;.&lt;verb&gt;(…)` calls, the model they name, the fields in a literal `data` argument, and the keys in a literal `where` argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Supabase</dt>
+<dd>Reads `from(&lt;table&gt;)` chains ending in `select`, `insert`, `update`, `upsert` or `delete`, and the fields in a literal argument.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Caches">
+<h3>Caches</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Redis (ioredis / node-redis)</dt>
+<dd>Reads `get`, `set`, `del` and `setex` calls and the key argument where it is a literal or a template.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Next.js data cache</dt>
+<dd>Recognises `revalidatePath` and `revalidateTag` as cache invalidation, not as a data write.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Queues and events">
+<h3>Queues and events</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>BullMQ</dt>
+<dd>Recognises `add` on a queue as publishing work that continues after the request.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Calls to other systems">
+<h3>Calls to other systems</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>fetch</dt>
+<dd>Reads `fetch(…)` calls, classifies a relative or same-origin URL as internal and an absolute one as external, and names the host.</dd>
+</div>
+</dl>
+</section>
+</div>
+</details>
+</div>
+</div>

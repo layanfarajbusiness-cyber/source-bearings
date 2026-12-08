@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-ai-helper-protected-caller-safe",
+  "style": "Internal AI helper called only after route-level quota guard",
+  "framework": "Next.js App Router",
+  "variation": "protected-helper-caller",
+  "nearMissType": "caller-protected-helper",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/lib/ai.ts",
+      "safePattern": "all observed callers rate-limit before helper invocation",
+      "reason": "The provider call lives in a helper, and the public caller checks quota first.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "P12 should not punish internal helpers whose observed runtime callers are guarded."
+}

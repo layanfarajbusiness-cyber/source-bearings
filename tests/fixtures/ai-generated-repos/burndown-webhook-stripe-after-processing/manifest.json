@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-webhook-stripe-after-processing",
+  "style": "Stripe webhook verifies signature after processing",
+  "framework": "Next.js App Router + Stripe",
+  "variation": "late-signature-verification",
+  "nearMissType": "verification-after-processing",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/stripe/webhook/route.ts",
+      "reason": "The route performs account activation before Stripe signature verification.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "business processing before provider signature verification"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "P09 must require verification before processing, not just anywhere in the file."
+}

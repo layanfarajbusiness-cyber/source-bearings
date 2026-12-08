@@ -1,0 +1,48 @@
+{
+  "name": "@procli/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Business rules and domain models for every Procli bounded context.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./application-knowledge": {
+      "types": "./dist/application-knowledge/index.d.ts",
+      "default": "./dist/application-knowledge/index.js"
+    },
+    "./application-knowledge/page": {
+      "types": "./dist/application-knowledge/page/index.d.ts",
+      "default": "./dist/application-knowledge/page/index.js"
+    },
+    "./billing": {
+      "types": "./dist/billing/index.d.ts",
+      "default": "./dist/billing/index.js"
+    },
+    "./collaboration": {
+      "types": "./dist/collaboration/index.d.ts",
+      "default": "./dist/collaboration/index.js"
+    },
+    "./system-model": {
+      "types": "./dist/system-model/index.d.ts",
+      "default": "./dist/system-model/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/contracts": "workspace:*",
+    "@procli/shared": "workspace:*"
+  }
+}

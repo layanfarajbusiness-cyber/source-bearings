@@ -1,0 +1,22 @@
+{
+  "repoName": "upload-controls-partial-unsafe",
+  "style": "Upload route checks extension only",
+  "framework": "Next.js App Router + storage",
+  "variation": "upload-partial-controls",
+  "nearMissType": "partial-validation",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P11-V2",
+      "file": "src/app/api/upload/route.ts",
+      "reason": "The upload route checks only filename extension and does not enforce size/content controls.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Partial upload checks should not look fully safe."
+}

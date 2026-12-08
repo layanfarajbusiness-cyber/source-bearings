@@ -1,0 +1,20 @@
+{
+  "repoName": "ai-rate-limit-wrapper-safe",
+  "style": "Generated AI route using a guard wrapper",
+  "framework": "Next.js App Router",
+  "variation": "rate-limit-wrapper-safe",
+  "nearMissType": "wrapper-before-call",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "safePattern": "withRateLimit wraps provider execution",
+      "reason": "The provider call is inside an explicit rate-limit wrapper.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Wrapper syntax should not be treated as unguarded."
+}

@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-validation-zod-safe",
+  "style": "Route validates request body before write",
+  "framework": "Next.js App Router",
+  "variation": "schema-before-write",
+  "nearMissType": "safe-runtime-validation",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P07-V2",
+      "file": "src/app/api/profile/route.ts",
+      "safePattern": "zod parse before database create",
+      "reason": "Request body is parsed before the write uses parsed fields.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Strong schema validation before write should suppress P07."
+}

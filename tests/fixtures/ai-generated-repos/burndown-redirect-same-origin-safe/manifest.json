@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-redirect-same-origin-safe",
+  "style": "Redirect route with same-origin guard",
+  "framework": "Next.js App Router",
+  "variation": "same-origin-guard",
+  "nearMissType": "safe-user-controlled-redirect",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/login/route.ts",
+      "safePattern": "same-origin redirect guard",
+      "reason": "The user-controlled target is checked against the current origin before redirecting.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Same-origin guards should suppress P18."
+}

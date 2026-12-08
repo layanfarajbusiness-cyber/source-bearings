@@ -1,0 +1,22 @@
+{
+  "repoName": "raw-sql-queryrawunsafe-unsafe",
+  "style": "Prisma queryRawUnsafe route",
+  "framework": "Next.js App Router + Prisma",
+  "variation": "raw-sql-queryrawunsafe",
+  "nearMissType": "unsafe",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "reason": "Request input flows into prisma.$queryRawUnsafe through concatenated SQL.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "First-class raw SQL positive fixture."
+}

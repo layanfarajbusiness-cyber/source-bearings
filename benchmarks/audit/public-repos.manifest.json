@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "procli-audit-public-repos/v1",
+  "createdAt": "2026-07-14",
+  "description": "Pinned public-repository benchmark for Procli Audit static-analysis accuracy. Results are not evidence that any repository is secure.",
+  "cacheDir": ".audit-lab/public-repos",
+  "defaultTimeoutMs": 120000,
+  "repos": [
+    {
+      "id": "vuln-nextjs-app",
+      "url": "https://github.com/jharper-sec/vulnerable-nextjs-app.git",
+      "canonicalUrl": "https://github.com/jharper-sec/vulnerable-nextjs-app",
+      "commit": "0b0eb4afcde6376faa8cffc2508cad20be0ffcda",
+      "group": "documented-vulnerable",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js Pages Router",
+      "primaryLanguage": "JavaScript",
+      "groundTruthSources": [
+        {
+          "type": "repository-documentation",
+          "url": "https://github.com/jharper-sec/vulnerable-nextjs-app#security-vulnerabilities",
+          "summary": "README states the application is intentionally vulnerable and lists SQL injection, IDOR, CSRF, SSRF, path traversal, prototype pollution, insecure deserialization, and authentication weaknesses."
+        }
+      ],
+      "notes": "Deliberately vulnerable Next.js application used for security education. Supported recall candidates include SQL injection and IDOR where present in scanned JavaScript/Next files."
+    },
+    {
+      "id": "nextjs-vulsite",
+      "url": "https://github.com/e-tang/nextjs-vulsite.git",
+      "canonicalUrl": "https://github.com/e-tang/nextjs-vulsite",
+      "commit": "c8a274789edd7294e28b5234490761f23df1186e",
+      "group": "documented-vulnerable",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js Pages Router",
+      "primaryLanguage": "JavaScript",
+      "groundTruthSources": [
+        {
+          "type": "repository-documentation",
+          "url": "https://github.com/e-tang/nextjs-vulsite#cve-2025-66478---react2shell",
+          "summary": "README states this is a deliberately vulnerable Next.js application for security testing and documents vulnerable examples including eval injection, form RCE, API exploitation, header injection, and arbitrary file reading."
+        }
+      ],
+      "notes": "Deliberately vulnerable Next.js app. Many documented issues are outside the current Procli pattern registry; unsupported items are not counted as false negatives."
+    },
+    {
+      "id": "securebank-ctf",
+      "url": "https://github.com/sunnypatell/securebank-ctf.git",
+      "canonicalUrl": "https://github.com/sunnypatell/securebank-ctf",
+      "commit": "a9de5d4213c800b82ca02b6e5c6c093edc59f10b",
+      "group": "documented-vulnerable",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [
+        {
+          "type": "repository-documentation",
+          "url": "https://github.com/sunnypatell/securebank-ctf#overview",
+          "summary": "README describes an intentionally vulnerable banking app focused on SQL injection and access-control exercises."
+        }
+      ],
+      "notes": "Banking CTF app. Supported recall candidates include raw SQL interpolation and access-control/IDOR patterns in the frontend/backend files Procli can scan."
+    },
+    {
+      "id": "dvai",
+      "url": "https://github.com/bb1nfosec/dvai.git",
+      "canonicalUrl": "https://github.com/bb1nfosec/dvai",
+      "commit": "1d2134b94cf1445d66b15ef5b75fb5dbc5ad771e",
+      "group": "documented-vulnerable",
+      "expectedScope": "core",
+      "split": "validation",
+      "framework": "Next.js App Router",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [
+        {
+          "type": "repository-documentation",
+          "url": "https://github.com/bb1nfosec/dvai#what-is-dvai",
+          "summary": "README describes DVAI as a deliberately vulnerable AI ecosystem for red-team training with AI-specific attack surfaces."
+        }
+      ],
+      "notes": "AI red-team range. Supported recall candidates include prompt-injection and expensive provider abuse-control patterns where the vulnerable route code is visible."
+    },
+    {
+      "id": "cal-com",
+      "url": "https://github.com/calcom/cal.com.git",
+      "canonicalUrl": "https://github.com/calcom/cal.com",
+      "commit": "f00434927386c9ecdcbd7e6c5f82d22044a245bc",
+      "group": "production",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js monorepo",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Large production-style scheduling SaaS with auth, admin, database, integrations, and payments. Used for false-discovery, stability, and performance measurement only."
+    },
+    {
+      "id": "chatbot-ui",
+      "url": "https://github.com/mckaywrigley/chatbot-ui.git",
+      "canonicalUrl": "https://github.com/mckaywrigley/chatbot-ui",
+      "commit": "81328b61d2a4ab597a7a057be70e785cf756d9f8",
+      "group": "production",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js App Router",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Production-style AI/Supabase chat application. Used for false-discovery, AI route, auth, storage, and performance measurement only."
+    },
+    {
+      "id": "documenso",
+      "url": "https://github.com/documenso/documenso.git",
+      "canonicalUrl": "https://github.com/documenso/documenso",
+      "commit": "db031e2865fe0ef474f1b2df72b34f6518a76d40",
+      "group": "production",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js monorepo",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Document-signing SaaS with auth, database, document flows, uploads, and admin surfaces. Used for false-discovery and stability measurement only."
+    },
+    {
+      "id": "formbricks",
+      "url": "https://github.com/formbricks/formbricks.git",
+      "canonicalUrl": "https://github.com/formbricks/formbricks",
+      "commit": "a795f7c483b9121ed8f6b0c315c8a5101a1e326f",
+      "group": "production",
+      "expectedScope": "core",
+      "split": "validation",
+      "framework": "Next.js monorepo",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Production-style survey/customer feedback platform. Used for validation false-discovery and performance measurement only."
+    },
+    {
+      "id": "vercel-ai-chatbot",
+      "url": "https://github.com/vercel/ai-chatbot.git",
+      "canonicalUrl": "https://github.com/vercel/ai-chatbot",
+      "commit": "c2f8235e1f3ea903ad8b7f61447c4f74164b5c58",
+      "group": "production",
+      "expectedScope": "core",
+      "split": "holdout",
+      "framework": "Next.js App Router",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "AI chatbot application with auth, AI routes, storage, and database-like flows. Used for holdout measurement only after implementation is frozen."
+    },
+    {
+      "id": "next-auth-example",
+      "url": "https://github.com/nextauthjs/next-auth-example.git",
+      "canonicalUrl": "https://github.com/nextauthjs/next-auth-example",
+      "commit": "39ff2b7a375c240a4741866b3818d80fc8edaa5c",
+      "group": "reference",
+      "expectedScope": "core",
+      "split": "development",
+      "framework": "Next.js",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Public auth reference example. Not treated as secure; reported Critical/High findings require manual review."
+    },
+    {
+      "id": "nextjs-subscription-payments",
+      "url": "https://github.com/vercel/nextjs-subscription-payments.git",
+      "canonicalUrl": "https://github.com/vercel/nextjs-subscription-payments",
+      "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+      "group": "reference",
+      "expectedScope": "core",
+      "split": "holdout",
+      "framework": "Next.js Pages Router",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Public subscription/payments reference app. Not treated as secure; reported Critical/High findings require manual review."
+    },
+    {
+      "id": "nextjs-postgres-auth-starter",
+      "url": "https://github.com/vercel/nextjs-postgres-auth-starter.git",
+      "canonicalUrl": "https://github.com/vercel/nextjs-postgres-auth-starter",
+      "commit": "fde8ecf1da9337223081f70cf88b420060039d6e",
+      "group": "reference",
+      "expectedScope": "core",
+      "split": "holdout",
+      "framework": "Next.js App Router",
+      "primaryLanguage": "TypeScript",
+      "groundTruthSources": [],
+      "notes": "Public Vercel auth starter. Not treated as secure; reported Critical/High findings require manual review."
+    }
+  ]
+}

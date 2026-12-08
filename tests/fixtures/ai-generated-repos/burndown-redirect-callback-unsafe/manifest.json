@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-redirect-callback-unsafe",
+  "style": "Login callback redirects to query param",
+  "framework": "Next.js App Router",
+  "variation": "raw-callback-url",
+  "nearMissType": "user-controlled-redirect",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/login/route.ts",
+      "reason": "callbackUrl from search params flows directly into NextResponse.redirect.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "User-controlled redirect target"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "User-controlled redirect targets need internal-path, same-origin, or allowlist guards."
+}

@@ -1,0 +1,51 @@
+name: Release Security Gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: npm run build
+
+      - name: Public package security check
+        run: npm run security:package
+
+      - name: Public CLI help contract
+        run: npx vitest run tests/server/public-cli-help-contract.test.ts
+
+      - name: Cloud UX message contract
+        run: npx vitest run tests/server/cloud-user-message-contract.test.ts
+
+      - name: Server security tests
+        run: |
+          npx vitest run \
+            tests/server/cloud-api.test.ts \
+            tests/server/api-key-and-limits.test.ts \
+            tests/server/beta-users-api.test.ts \
+            tests/server/request-payload-limit.test.ts \
+            tests/server/server-readiness.test.ts \
+            tests/server/health-api.test.ts

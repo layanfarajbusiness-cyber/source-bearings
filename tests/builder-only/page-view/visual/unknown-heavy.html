@@ -1,0 +1,99 @@
+<div class="pc-pv-replica" data-view="XRAY" data-route="route_unknown_heavy" data-theme="base">
+<div class="pc-pv-legend" data-overlay="UNRESOLVED" role="note" aria-label="Unresolved connections legend">
+<p class="pc-pv-legend__title">Unresolved connections</p>
+<p class="pc-pv-legend__description">Everything on this page the source does not establish.</p>
+<ul class="pc-pv-legend__list">
+<li class="pc-pv-legend__item">Unknown — Source Bearings could not establish this without running the application.</li>
+<li class="pc-pv-legend__item">Broken — the source reaches for something this snapshot does not contain.</li>
+<li class="pc-pv-legend__item">Style not applied — a style token the renderer refused.</li>
+<li class="pc-pv-legend__item">Limitation — a named reason something was not established.</li>
+</ul>
+</div>
+<div class="pc-pv-replica__tree" role="tree" aria-label="Page elements">
+<div class="pc-pv-node pc-pv-node--page" data-node-id="n_page" data-kind="PAGE" data-derivation="INFERRED" role="treeitem" tabindex="0" aria-selected="false" aria-label="Page — Dynamic page">
+<span class="pc-pv-node__body">
+</span>
+<div class="pc-pv-node__children" role="group">
+<div class="pc-pv-node pc-pv-node--heading" data-node-id="n_known_heading" data-kind="HEADING" data-derivation="PROVEN" role="treeitem" tabindex="0" aria-selected="false" aria-label="Heading — Reports">
+<span class="pc-pv-node__body">
+<h1 class="pc-pv-heading pc-pv-heading--1">
+<span class="pc-pv-text">Reports</span>
+</h1>
+</span>
+</div>
+<div class="pc-pv-node pc-pv-node--unknown" data-node-id="n_unknown_body" data-kind="UNKNOWN" data-derivation="UNKNOWN" role="treeitem" tabindex="0" aria-selected="false" aria-label="Unknown region — Registry.render(slug)">
+<span class="pc-pv-node__body">
+<span class="pc-pv-unknown">
+<span class="pc-pv-unknown__tag">Unknown region</span>
+<span class="pc-pv-unknown__note">The body is picked from a registry keyed by a runtime value, so the source does not say what appears here.</span>
+<span class="pc-pv-unknown__source">Registry.render(slug)</span>
+</span>
+</span>
+<span class="pc-pv-overlay" data-overlay="UNRESOLVED">
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Unknown</span>
+<span class="pc-pv-overlay__detail">The body is picked from a registry keyed by a runtime value, so the source does not say what appears here.</span>
+<span class="pc-pv-overlay__derivation">UNKNOWN</span>
+</span>
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Limitation</span>
+<span class="pc-pv-overlay__detail">RUNTIME_REGISTRY</span>
+<span class="pc-pv-overlay__derivation">UNKNOWN</span>
+</span>
+</span>
+</div>
+<div class="pc-pv-node pc-pv-node--unknown" data-node-id="n_unknown_aside" data-kind="UNKNOWN" data-derivation="UNKNOWN" role="treeitem" tabindex="0" aria-selected="false" aria-label="Unknown region">
+<span class="pc-pv-node__body">
+<span class="pc-pv-unknown">
+<span class="pc-pv-unknown__tag">Unknown region</span>
+<span class="pc-pv-unknown__note">This region is produced by a package whose source was not available.</span>
+</span>
+</span>
+<span class="pc-pv-overlay" data-overlay="UNRESOLVED">
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Unknown</span>
+<span class="pc-pv-overlay__detail">This region is produced by a package whose source was not available.</span>
+<span class="pc-pv-overlay__derivation">UNKNOWN</span>
+</span>
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Limitation</span>
+<span class="pc-pv-overlay__detail">SOURCE_NOT_AVAILABLE</span>
+<span class="pc-pv-overlay__derivation">UNKNOWN</span>
+</span>
+</span>
+</div>
+<div class="pc-pv-node pc-pv-node--link" data-node-id="n_broken_link" data-kind="LINK" data-derivation="BROKEN" role="treeitem" tabindex="0" aria-selected="false" aria-label="Link — Open the report">
+<span class="pc-pv-node__body">
+<span class="pc-pv-link">
+<span class="pc-pv-text">Open the report</span>
+</span>
+</span>
+<span class="pc-pv-overlay" data-overlay="UNRESOLVED">
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Broken</span>
+<span class="pc-pv-overlay__detail">The source does not establish this link.</span>
+<span class="pc-pv-overlay__derivation">BROKEN</span>
+</span>
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Open the report</span>
+<span class="pc-pv-overlay__detail">/reports/[id] — the source did not resolve this</span>
+<span class="pc-pv-overlay__derivation">BROKEN</span>
+</span>
+<span class="pc-pv-overlay__line">
+<span class="pc-pv-overlay__term">Limitation</span>
+<span class="pc-pv-overlay__detail">ROUTE_TARGET_UNRESOLVED</span>
+<span class="pc-pv-overlay__derivation">UNKNOWN</span>
+</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pc-pv-limitations">
+<span class="pc-pv-limitations__title">Not established for this page</span>
+<ul class="pc-pv-limitations__list">
+<li class="pc-pv-limitations__item">RUNTIME_REGISTRY</li>
+<li class="pc-pv-limitations__item">SOURCE_NOT_AVAILABLE</li>
+</ul>
+</div>
+</div>

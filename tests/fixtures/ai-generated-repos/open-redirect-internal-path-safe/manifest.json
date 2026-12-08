@@ -1,0 +1,20 @@
+{
+  "repoName": "open-redirect-internal-path-safe",
+  "style": "Login callback constrains redirect to internal path",
+  "framework": "Next.js App Router",
+  "variation": "open-redirect-internal-path-safe",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "safePattern": "strict single-slash internal path guard",
+      "reason": "The route rejects protocol-relative URLs, encoded slash/backslash variants, backslashes, schemes, and falls back to an internal route.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Safe redirect near-miss fixture."
+}

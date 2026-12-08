@@ -1,0 +1,67 @@
+{
+  "name": "@procli/analysis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repository understanding: snapshots, extraction, system model, evidence and engine orchestration.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./workspace": {
+      "types": "./dist/workspace/index.d.ts",
+      "default": "./dist/workspace/index.js"
+    },
+    "./system-model": {
+      "types": "./dist/system-model/index.d.ts",
+      "default": "./dist/system-model/index.js"
+    },
+    "./builder-only/data-flow": {
+      "types": "./dist/builder-only/data-flow/index.d.ts",
+      "default": "./dist/builder-only/data-flow/index.js"
+    },
+    "./builder-only/gaps": {
+      "types": "./dist/builder-only/gaps/index.d.ts",
+      "default": "./dist/builder-only/gaps/index.js"
+    },
+    "./builder-only/journeys": {
+      "types": "./dist/builder-only/journeys/index.d.ts",
+      "default": "./dist/builder-only/journeys/index.js"
+    },
+    "./builder-only/page-model": {
+      "types": "./dist/builder-only/page-model/index.d.ts",
+      "default": "./dist/builder-only/page-model/index.js"
+    },
+    "./builder-only/routes": {
+      "types": "./dist/builder-only/routes/index.d.ts",
+      "default": "./dist/builder-only/routes/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/api-client": "workspace:*",
+    "@procli/audit": "workspace:*",
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*",
+    "@procli/quality": "workspace:*",
+    "@procli/shared": "workspace:*",
+    "adm-zip": "^0.6.1",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "ts-morph": "^28.0.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8"
+  }
+}

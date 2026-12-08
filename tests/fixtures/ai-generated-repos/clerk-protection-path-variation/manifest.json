@@ -1,0 +1,20 @@
+{
+  "repoName": "clerk-protection-path-variation",
+  "style": "Route-group dashboard protected by Clerk matcher",
+  "framework": "Next.js App Router + Clerk",
+  "variation": "clerk-path-variation",
+  "nearMissType": "matcher-covers-route",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/(app)/dashboard/page.tsx",
+      "safePattern": "Clerk matcher covers dashboard route-group path",
+      "reason": "The route group does not change the public /dashboard path covered by middleware.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Prevents overfitting only to src/app/dashboard/page.tsx."
+}

@@ -1,0 +1,20 @@
+{
+  "repoName": "raw-sql-query-builder-safe",
+  "style": "Supabase query builder route",
+  "framework": "Next.js App Router + Supabase",
+  "variation": "query-builder-safe",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "safePattern": "query builder equality filter",
+      "reason": "No raw SQL string is constructed.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Query builder false-positive guard."
+}

@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-upload-full-controls-safe",
+  "style": "Upload route with type and size controls",
+  "framework": "Next.js App Router + storage",
+  "variation": "full-upload-controls",
+  "nearMissType": "safe-upload-controls",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P11-V2",
+      "file": "src/app/api/upload/route.ts",
+      "safePattern": "file type and size checks before storage upload",
+      "reason": "The route validates both MIME type and size before uploading.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Full type and size controls should suppress P11."
+}

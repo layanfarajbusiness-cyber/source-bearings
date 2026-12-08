@@ -1,0 +1,33 @@
+{
+  "repoName": "burndown-auth-admin-api-missed-middleware",
+  "style": "AI-generated admin export with near-miss middleware",
+  "framework": "Next.js App Router",
+  "variation": "middleware-misses-api-admin",
+  "nearMissType": "matcher-misses-route",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/api/admin/export/route.ts",
+      "reason": "Admin API route is not covered by the dashboard-only proxy matcher and has no local auth guard.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "privateSignal:"
+    },
+    {
+      "ruleId": "P08-V2",
+      "file": "src/app/api/admin/export/route.ts",
+      "reason": "Admin export reads privileged data without a role or permission check.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "Admin-looking operation"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Middleware presence must not suppress routes outside the matcher."
+}

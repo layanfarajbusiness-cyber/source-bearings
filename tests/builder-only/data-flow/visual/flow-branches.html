@@ -1,0 +1,1006 @@
+<div class="pc-page pc-rw pc-df pc-df--open">
+<header class="pc-rw-header">
+<div class="pc-rw-header__text">
+<a class="pc-rw-header__back" href="/understand/workspace/prj_1/data-flow">
+<span aria-hidden="true">←</span> All flows</a>
+<h1 class="pc-rw-header__title">
+<span class="pc-df-title__name">Form on /checkout submitting to createOrder</span> <span class="pc-flow-state pc-df-title__state" data-state="COMPLETE">
+<span aria-hidden="true">✓ </span>Complete trace</span>
+</h1>
+<p class="pc-rw-header__description">28 steps · 22 fields tracked · 34 evidence links · /checkout</p>
+</div>
+</header>
+<section class="pc-context-bar" aria-label="What was analysed">
+<dl class="pc-context-bar__list">
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Repository</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Application</dt>
+<dd class="pc-context-bar__value" title="Storefront">Storefront</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Branch</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Commit</dt>
+<dd class="pc-context-bar__value pc-context-bar__value--mono">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Snapshot</dt>
+<dd class="pc-context-bar__value pc-context-bar__value--mono">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+<div class="pc-context-bar__fact">
+<dt class="pc-context-bar__label">Analysed at</dt>
+<dd class="pc-context-bar__value">
+<span class="pc-context-bar__missing">Not recorded</span>
+</dd>
+</div>
+</dl>
+<div class="pc-context-bar__status pc-notice pc-notice--warning" role="status">
+<span class="pc-notice__title">Snapshot details unavailable</span> <span class="pc-notice__body">Source Bearings could not read which commit this analysis describes, so nothing here can be pinned to one. What is shown below still comes from an analysis; which one is not established.</span>
+</div>
+<p class="pc-context-bar__actions">
+<a class="pc-route-filters__link" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6&amp;view=list">Check again</a>
+</p>
+</section>
+<div class="pc-rw-toolbar pc-df-flowbar pc-flow-controls">
+<div class="pc-rw-segment" role="group" aria-label="View">
+<span class="pc-rw-segment__label">View</span>
+<a class="pc-rw-segment__option pc-flow-controls__option" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6">Diagram</a>
+<a class="pc-rw-segment__option pc-flow-controls__option" aria-current="true" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6&amp;view=list">Step by step</a>
+</div>
+<details class="pc-rw-menu pc-flow-groups">
+<summary class="pc-rw-menu__trigger">
+<span class="pc-rw-menu__label">Sections:</span> 2 collapsed</summary>
+<div class="pc-rw-menu__panel">
+<p class="pc-flow-groups__title">Collapsed sections — open one at a time</p>
+<ul class="pc-flow-groups__list">
+<li>
+<a class="pc-flow-groups__item" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6&amp;group=dfg_f571ad2c&amp;view=list">createOrderRecord<span class="pc-flow-groups__count"> (4 steps)</span>
+</a>
+</li>
+<li>
+<a class="pc-flow-groups__item" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6&amp;group=dfg_527242c1&amp;view=list">chargeCard<span class="pc-flow-groups__count"> (8 steps)</span>
+</a>
+</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="pc-rw-layout pc-df-layout">
+<div class="pc-rw-stack">
+<section class="pc-rw-panel pc-df-explorer" aria-labelledby="pc-df-explorer-title">
+<header class="pc-rw-panel__bar">
+<h2 class="pc-rw-panel__bartitle" id="pc-df-explorer-title">Step by step</h2>
+<p class="pc-df-explorer__hint">Steps in the order the source runs them, in the lane where the work happens.</p>
+</header>
+<footer class="pc-rw-map__legend pc-df-legend">
+<ul class="pc-rw-legend" aria-label="What the shapes mean">
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="io" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<rect x="3" y="5" width="18" height="14" rx="2">
+</rect>
+<path d="M7 10h6M7 14h10">
+</path>
+</svg>
+</span>Input or output</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="transform" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6">
+</path>
+</svg>
+</span>Check or change</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="service" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<rect x="3" y="4" width="18" height="6" rx="2">
+</rect>
+<rect x="3" y="14" width="18" height="6" rx="2">
+</rect>
+<path d="M7 7h.01M7 17h.01">
+</path>
+</svg>
+</span>Hand-off to code</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="persistence" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<ellipse cx="12" cy="5.5" rx="8" ry="2.5">
+</ellipse>
+<path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5">
+</path>
+</svg>
+</span>Stored data</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="error" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M12 3 22 20H2z">
+</path>
+<path d="M12 10v4M12 17h.01">
+</path>
+</svg>
+</span>Error</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__glyph" data-kind="async" aria-hidden="true">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 7v5l3 2">
+</path>
+</svg>
+</span>Background or external</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__line" data-variant="flow" aria-hidden="true">
+</span>Data flow</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__line" data-variant="conditional" aria-hidden="true">
+</span>Conditional flow</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__line" data-variant="error" aria-hidden="true">
+</span>Into an error</li>
+<li class="pc-rw-legend__item">
+<span class="pc-df-legend__line" data-variant="deferred" aria-hidden="true">
+</span>Background or unresolved</li>
+</ul>
+<a class="pc-rw-button" href="/understand/workspace/prj_1/data-flow?flow=dff_8b87d2a6">View diagram</a>
+</footer>
+<details class="pc-flow-alternative" open="" id="flow-text">
+<summary>The same flow, step by step</summary>
+<ol class="pc-flow-alternative__list">
+<li>Form on /checkout submitting to createOrder: 28 steps, 48 tracked values, 9 end points, 0 places the trail stops.</li>
+<li>What enters: A configuration value, Amount, campaignToken, Email address, Delivery note.</li>
+<li>Step 1 of 28, In the browser, column Input: The submitted form field `email` is read. It produces Email address.</li>
+<li>  Then: from “The submitted form field `email` is read” to “The submitted form field `amount` is read”.</li>
+<li>Step 2 of 28, In the browser, column Input: The submitted form field `amount` is read. It produces Amount.</li>
+<li>  Then: from “The submitted form field `amount` is read” to “The submitted form field `note` is read”.</li>
+<li>Step 3 of 28, In the browser, column Input: The submitted form field `note` is read. It produces Delivery note.</li>
+<li>  Then: from “The submitted form field `note` is read” to “The source removes the spaces around this value”.</li>
+<li>Step 4 of 28, On the server, column Transform: The source removes the spaces around this value. It produces Raw email.</li>
+<li>  Then carrying “Raw email”: from “The source removes the spaces around this value” to “The source converts this value to lower case”, carrying Raw email.</li>
+<li>Step 5 of 28, On the server, column Transform: The source converts this value to lower case. It produces Raw email.</li>
+<li>  Then: from “The source converts this value to lower case” to “The source reads this value as a number”.</li>
+<li>Step 6 of 28, On the server, column Transform: The source reads this value as a number. It produces Number.</li>
+<li>  Then: from “The source reads this value as a number” to “The source checks this before going further”.</li>
+<li>Step 7 of 28, On the server, column Validate: The source checks this before going further. It produces Email.</li>
+<li>  If the check passes: from “The source checks this before going further” to “The source builds an object from these values”.</li>
+<li>  Otherwise carrying “Email”: from “The source checks this before going further” to “The source builds an object from these values”, carrying Email.</li>
+<li>Step 8 of 28, On the server, column Transform: The source builds an object from these values. It produces Error.</li>
+<li>  Then carrying “An object the source builds here”: from “The source builds an object from these values” to “The function returns this value to its caller”.</li>
+<li>Step 9 of 28, Back to the person, column Return: The function returns this value to its caller.</li>
+<li>Step 10 of 28, On the server, column Transform: The source builds an object from these values. It produces Email, Amount, Note.</li>
+<li>  Then carrying “An object the source builds here”: from “The source builds an object from these values” to “The source checks this value against `CheckoutSchema`”.</li>
+<li>Step 11 of 28, On the server, column Validate: The source checks this value against `CheckoutSchema`. It produces Email, Amount, Note.</li>
+<li>  Then: from “The source checks this value against `CheckoutSchema`” to “The source passes this to `createOrderRecord`”.</li>
+<li>Step 12 of 28, In the application’s own code, column Send: The source passes this to `createOrderRecord`.</li>
+<li>  Then: from “The source passes this to `createOrderRecord`” to “The source calculates a value using `*`”.</li>
+<li>Step 13 of 28, On the server, column Transform: The source calculates a value using `*`. It produces A value the source calculates here.</li>
+<li>  Then: from “The source calculates a value using `*`” to “The source creates the `orders` data”.</li>
+<li>Step 14 of 28, Where data is kept, column Store or send on: The source creates the `orders` data.</li>
+<li>  Then: from “The source creates the `orders` data” to “The source clears the cache”.</li>
+<li>Step 15 of 28, Where data is kept, column Store or send on: The source clears the cache.</li>
+<li>  Then: from “The source clears the cache” to “The function returns this value to its caller”.</li>
+<li>Step 16 of 28, Back to the person, column Return: The function returns this value to its caller.</li>
+<li>  Then: from “The function returns this value to its caller” to “The source passes this to `chargeCard`”.</li>
+<li>Step 17 of 28, In the application’s own code, column Send: The source passes this to `chargeCard`.</li>
+<li>  Then: from “The source passes this to `chargeCard`” to “The source builds an object from these values”.</li>
+<li>Step 18 of 28, On the server, column Transform: The source builds an object from these values. It produces Amount, Receipt email.</li>
+<li>  Then carrying “An object the source builds here”: from “The source builds an object from these values” to “The source converts this value into JSON text”.</li>
+<li>Step 19 of 28, On the server, column Transform: The source converts this value into JSON text. It produces Json.</li>
+<li>  Then: from “The source converts this value into JSON text” to “A configuration value named STRIPE_SECRET_KEY is read”.</li>
+<li>Step 20 of 28, On the server, column Input: A configuration value named STRIPE_SECRET_KEY is read. It produces A configuration value.</li>
+<li>  Then carrying “A configuration value”: from “A configuration value named STRIPE_SECRET_KEY is read” to “The source composes these values into one piece of text”, carrying A configuration value.</li>
+<li>Step 21 of 28, On the server, column Transform: The source composes these values into one piece of text. It produces Text the source composes here.</li>
+<li>  Then carrying “Text the source composes here”: from “The source composes these values into one piece of text” to “The source builds an object from these values”, carrying Text the source composes here.</li>
+<li>Step 22 of 28, On the server, column Transform: The source builds an object from these values. It produces Authorization.</li>
+<li>  Then carrying “An object the source builds here”: from “The source builds an object from these values” to “The source calls api.stripe.com”.</li>
+<li>Step 23 of 28, Outside this application, column Store or send on: The source calls api.stripe.com.</li>
+<li>  Then carrying “What the other side sent back”: from “The source calls api.stripe.com” to “The source reads the body of the response it received”.</li>
+<li>Step 24 of 28, On the server, column Transform: The source reads the body of the response it received.</li>
+<li>  Then carrying “Response body”: from “The source reads the body of the response it received” to “The function returns this value to its caller”.</li>
+<li>Step 25 of 28, Back to the person, column Return: The function returns this value to its caller.</li>
+<li>  Then: from “The function returns this value to its caller” to “The source builds an object from these values”.</li>
+<li>Step 26 of 28, On the server, column Transform: The source builds an object from these values. It produces Order id.</li>
+<li>  Then carrying “An object the source builds here”: from “The source builds an object from these values” to “The source hands `send-receipt` to a queue to be done later”.</li>
+<li>Step 27 of 28, After the answer is sent, column Store or send on: The source hands `send-receipt` to a queue to be done later. This continues after the answer is sent.</li>
+<li>  Then: from “The source hands `send-receipt` to a queue to be done later” to “The person is sent to /checkout/confirmation”.</li>
+<li>Step 28 of 28, Back to the person, column Return: The person is sent to /checkout/confirmation.</li>
+<li>End point: A value is returned to the caller.</li>
+<li>End point: A value that fails this check stops here.</li>
+<li>End point: orders is changed in the Prisma store.</li>
+<li>End point: orders:list is changed in the Redis (ioredis / node-redis) store.</li>
+<li>End point: A value is returned to the caller.</li>
+<li>End point: Data is sent to api.stripe.com.</li>
+<li>End point: A value is returned to the caller.</li>
+<li>End point: Work continues after the request has been answered.</li>
+<li>End point: Redirect to /checkout/confirmation.</li>
+</ol>
+</details>
+</section>
+<details class="pc-rw-panel pc-df-mapping" open="">
+<summary class="pc-rw-panel__bar pc-df-mapping__bar">
+<h2 class="pc-rw-panel__bartitle">Field mapping</h2>
+<span class="pc-df-mapping__hint">Each row is one change the source makes to a value, with the lines that prove it. 21 rows.</span>
+</summary>
+<div class="pc-df-mapping__body">
+<table class="pc-flow-mapping">
+<caption class="pc-visually-hidden">Field mappings for this flow: the value going in, what the source does to it, the value coming out, and where in the source that is written.</caption>
+<thead>
+<tr>
+<th scope="col">Input</th>
+<th scope="col">Operation</th>
+<th scope="col">Output</th>
+<th scope="col">How established</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Raw email</span>
+<code class="pc-flow-mapping__name">rawEmail</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">whitespace trimmed</span>
+<span class="pc-flow-mapping__step">The source removes the spaces around this value</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Raw email</span>
+<code class="pc-flow-mapping__name">rawEmail</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 14</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Raw email</span>
+<code class="pc-flow-mapping__name">rawEmail</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">converted to lower case</span>
+<span class="pc-flow-mapping__step">The source converts this value to lower case</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Raw email</span>
+<code class="pc-flow-mapping__name">rawEmail</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 14</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Raw amount</span>
+<code class="pc-flow-mapping__name">rawAmount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">read as a number</span>
+<span class="pc-flow-mapping__step">The source reads this value as a number</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Number</span>
+<code class="pc-flow-mapping__name">number</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 15</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Literal</span>
+<code class="pc-flow-mapping__name">literal</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">renamed from `literal` to `error`</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Error</span>
+<code class="pc-flow-mapping__name">error</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 18</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Email</span>
+<code class="pc-flow-mapping__name">email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">carried through under the same name</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Email</span>
+<code class="pc-flow-mapping__name">email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">carried through under the same name</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Delivery note</span>
+<code class="pc-flow-mapping__name">note</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">carried through under the same name</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Note</span>
+<code class="pc-flow-mapping__name">note</code>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Email</span>
+<code class="pc-flow-mapping__name">email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">checked against `email`, `min`</span>
+<span class="pc-flow-mapping__step">The source checks this value against `CheckoutSchema`</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Email</span>
+<code class="pc-flow-mapping__name">validated.email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">checked against `int`, `positive`</span>
+<span class="pc-flow-mapping__step">The source checks this value against `CheckoutSchema`</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">validated.amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Note</span>
+<code class="pc-flow-mapping__name">note</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">checked against `max`</span>
+<span class="pc-flow-mapping__step">The source checks this value against `CheckoutSchema`</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Note</span>
+<code class="pc-flow-mapping__name">validated.note</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 21</span>
+</td>
+</tr>
+<tr data-kind="MANY_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">validated.amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+<li>
+<span class="pc-flow-mapping__label">Literal</span>
+<code class="pc-flow-mapping__name">literal</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">combined with `*`</span>
+<span class="pc-flow-mapping__step">The source calculates a value using `*`</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">A value the source calculates here</span>
+<code class="pc-flow-mapping__name">result</code>
+<span class="pc-flow-mapping__ambiguous">More than one possible origin — Source Bearings kept them all rather than choosing one.</span>
+</li>
+</ul>
+</td>
+<td>Several values in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/orders-service.ts · line 6</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Customer email</span>
+<code class="pc-flow-mapping__name">customerEmail</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">stored as `customer_email`</span>
+<span class="pc-flow-mapping__step">The source creates the `orders` data</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Customer email</span>
+<code class="pc-flow-mapping__name">customer_email</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/orders-service.ts · line 10</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount in cents</span>
+<code class="pc-flow-mapping__name">amountInCents</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">stored as `amount_cents`</span>
+<span class="pc-flow-mapping__step">The source creates the `orders` data</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount cents</span>
+<code class="pc-flow-mapping__name">amount_cents</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/orders-service.ts · line 11</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Note</span>
+<code class="pc-flow-mapping__name">validated.note</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">stored as `note`</span>
+<span class="pc-flow-mapping__step">The source creates the `orders` data</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Note</span>
+<code class="pc-flow-mapping__name">note</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/orders-service.ts · line 12</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">validated.amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">renamed from `validated.amount` to `amount`</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Amount</span>
+<code class="pc-flow-mapping__name">amount</code>
+<span class="pc-flow-mapping__type">number</span>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 5</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Email</span>
+<code class="pc-flow-mapping__name">validated.email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">renamed from `validated.email` to `receipt_email`</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Receipt email</span>
+<code class="pc-flow-mapping__name">receipt_email</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 5</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">An object the source builds here</span>
+<code class="pc-flow-mapping__name">object</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">converted to JSON text</span>
+<span class="pc-flow-mapping__step">The source converts this value into JSON text</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Json</span>
+<code class="pc-flow-mapping__name">json</code>
+<span class="pc-flow-mapping__type">string</span>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 5</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">A configuration value</span>
+<code class="pc-flow-mapping__name">process.env.STRIPE_SECRET_KEY</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">combined into one piece of text</span>
+<span class="pc-flow-mapping__step">The source composes these values into one piece of text</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Text the source composes here</span>
+<code class="pc-flow-mapping__name">text</code>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 4</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Text the source composes here</span>
+<code class="pc-flow-mapping__name">text</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">renamed from `text` to `Authorization`</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Authorization</span>
+<code class="pc-flow-mapping__name">Authorization</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 4</span>
+</td>
+</tr>
+<tr data-kind="ONE_TO_ONE">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">What the other side sent back</span>
+<code class="pc-flow-mapping__name">response</code>
+<span class="pc-flow-mapping__type">Response</span>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">read out of the response body</span>
+<span class="pc-flow-mapping__step">The source reads the body of the response it received</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Response body</span>
+<code class="pc-flow-mapping__name">responseBody</code>
+</li>
+</ul>
+</td>
+<td>One value in, one out</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/lib/payments.ts · line 7</span>
+</td>
+</tr>
+<tr data-kind="RENAME">
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Id</span>
+<code class="pc-flow-mapping__name">order.id</code>
+</li>
+</ul>
+</td>
+<td>
+<span class="pc-flow-mapping__summary">renamed from `order.id` to `orderId`</span>
+<span class="pc-flow-mapping__step">The source builds an object from these values</span>
+</td>
+<td>
+<ul class="pc-flow-mapping__values">
+<li>
+<span class="pc-flow-mapping__label">Order id</span>
+<code class="pc-flow-mapping__name">orderId</code>
+</li>
+</ul>
+</td>
+<td>Renamed</td>
+<td>
+<span class="pc-flow-mapping__evidence">src/app/checkout/actions.ts · line 25</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<aside class="pc-rw-panel pc-rw-panel--idle pc-df-inspector" aria-label="Selected step">
+<div class="pc-rw-panel__idle">
+<span class="pc-rw-panel__idleglyph">
+<svg class="pc-rw-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6">
+</path>
+</svg>
+</span>
+<h2 class="pc-rw-panel__idletitle">No step selected</h2>
+<p class="pc-rw-panel__idlebody pc-flow-empty">Select a step in the diagram or the step-by-step list to see what enters it, what leaves it, and the lines of source that prove it. This flow has 28 steps.</p>
+</div>
+</aside>
+</div>
+<div class="pc-df-reference">
+<details class="pc-rw-panel pc-df-reference__panel">
+<summary class="pc-df-reference__summary">
+<h2 class="pc-df-reference__title">What these words mean</h2>
+<span class="pc-df-reference__hint">Every term this page uses that is not ordinary English.</span>
+</summary>
+<dl class="pc-flow-glossary">
+<div class="pc-flow-glossary__row" id="glossary-validation">
+<dt>validation</dt>
+<dd>A check the source performs on a value before using it — that an email looks like an email, that a number is positive. Procli can say the source defines and calls a check; it cannot say the check ran.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-transformation">
+<dt>transformation</dt>
+<dd>Any change the source makes to a value on its way through: trimming spaces, converting text to a number, renaming a field.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-handler">
+<dt>handler</dt>
+<dd>The piece of code the framework runs when a request arrives at a particular address.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-service">
+<dt>service</dt>
+<dd>A module the application calls to do a job, rather than one tied to a single page or address.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-entity">
+<dt>entity</dt>
+<dd>A kind of record the application stores — orders, customers, invoices. Usually one table or collection.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-database-write">
+<dt>database write</dt>
+<dd>The source changing stored data: creating a record, updating one, or deleting one. Distinct from reading data, which changes nothing.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-serialization">
+<dt>serialization</dt>
+<dd>Turning a record into text so it can be sent somewhere or stored. Turning it back is deserialization.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-asynchronous">
+<dt>asynchronous</dt>
+<dd>Work that continues after the person has already been given an answer — a queued job, a background task. It is drawn in its own lane because it is not part of the request that started it.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-external-integration">
+<dt>external integration</dt>
+<dd>Another company’s system the application calls. Procli reads that the call is made; it never makes the call.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-upstream">
+<dt>upstream</dt>
+<dd>Where a value came from — the steps before the one you are looking at.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-downstream">
+<dt>downstream</dt>
+<dd>Where a value goes — the steps after the one you are looking at.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-proven">
+<dt>proven</dt>
+<dd>The source states this directly, and Procli can point at the exact lines that state it.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-resolved">
+<dt>resolved</dt>
+<dd>Procli worked this out by following references within the analysed source, rather than reading it in one place.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-inferred">
+<dt>inferred</dt>
+<dd>Procli reached this from a convention the framework defines rather than from something written in the repository.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-unknown">
+<dt>unknown</dt>
+<dd>Not established. It does not mean there is nothing there — it means this analysis could not determine what is.</dd>
+</div>
+<div class="pc-flow-glossary__row" id="glossary-broken">
+<dt>broken</dt>
+<dd>The source refers to something that is missing or contradicts itself. This is a finding about the repository, not about the analysis.</dd>
+</div>
+</dl>
+</details>
+<details class="pc-rw-panel pc-df-reference__panel">
+<summary class="pc-df-reference__summary">
+<h2 class="pc-df-reference__title">What Source Bearings can follow</h2>
+<span class="pc-df-reference__hint">A library on this list is one Source Bearings reads. A library that is not on it is shown as a boundary the trail stops at — which is a statement about this analysis, not about the application.</span>
+</summary>
+<div class="pc-df-reference__matrix">
+<section class="pc-flow-matrix" aria-label="Forms">
+<h3>Forms</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>React Hook Form</dt>
+<dd>Recognises `register(&lt;name&gt;)` as binding a form field, and a resolver as delegating validation to a schema.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Checking values">
+<h3>Checking values</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Valibot</dt>
+<dd>Recognises `parse` and `safeParse` as validation and names the schema.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Yup</dt>
+<dd>Recognises `validate` and `validateSync` as validation and names the schema.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Zod</dt>
+<dd>Recognises `parse` and `safeParse` as validation, names the schema, and reads the field rules of an object schema declared in the snapshot.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Databases">
+<h3>Databases</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Drizzle ORM</dt>
+<dd>Reads `insert`/`select`/`update`/`delete` builder chains, the table they name, and the fields in a literal `values` or `set` argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Knex</dt>
+<dd>Reads `insert`, `select`, `update` and `del` on a table named by a string literal.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Mongoose</dt>
+<dd>Reads model-level `find`, `findOne`, `create`, `updateOne`, `deleteOne` and `deleteMany`, and the fields in a literal document argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Prisma</dt>
+<dd>Reads `&lt;model&gt;.&lt;verb&gt;(…)` calls, the model they name, the fields in a literal `data` argument, and the keys in a literal `where` argument.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Supabase</dt>
+<dd>Reads `from(&lt;table&gt;)` chains ending in `select`, `insert`, `update`, `upsert` or `delete`, and the fields in a literal argument.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Caches">
+<h3>Caches</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>Redis (ioredis / node-redis)</dt>
+<dd>Reads `get`, `set`, `del` and `setex` calls and the key argument where it is a literal or a template.</dd>
+</div>
+<div class="pc-flow-matrix__row">
+<dt>Next.js data cache</dt>
+<dd>Recognises `revalidatePath` and `revalidateTag` as cache invalidation, not as a data write.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Queues and events">
+<h3>Queues and events</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>BullMQ</dt>
+<dd>Recognises `add` on a queue as publishing work that continues after the request.</dd>
+</div>
+</dl>
+</section>
+<section class="pc-flow-matrix" aria-label="Calls to other systems">
+<h3>Calls to other systems</h3>
+<dl>
+<div class="pc-flow-matrix__row">
+<dt>fetch</dt>
+<dd>Reads `fetch(…)` calls, classifies a relative or same-origin URL as internal and an absolute one as external, and names the host.</dd>
+</div>
+</dl>
+</section>
+</div>
+</details>
+</div>
+</div>

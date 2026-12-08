@@ -1,0 +1,18 @@
+{
+  "repoName": "next-security-headers-ambiguous",
+  "style": "Generated Next config with default settings",
+  "framework": "Next.js",
+  "intendedSafetyProfile": "ambiguous",
+  "expectedFindings": [],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [
+    {
+      "ruleId": "P16-V2",
+      "file": "next.config.ts",
+      "expectedConfidence": "medium",
+      "reason": "Project-level Next headers are missing, but CDN or reverse-proxy headers are not proven absent.",
+      "expectedRuleState": "REVIEW"
+    }
+  ],
+  "notes": "Should be a medium-confidence review item and should not heavily damage score."
+}

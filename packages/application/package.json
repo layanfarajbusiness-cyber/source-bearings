@@ -1,0 +1,38 @@
+{
+  "name": "@procli/application",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Commands, queries, workflows, policies and ports.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/analysis": "workspace:*",
+    "@procli/authorization": "workspace:*",
+    "@procli/contracts": "workspace:*",
+    "@procli/domain": "workspace:*",
+    "@procli/observability": "workspace:*",
+    "@procli/persistence": "workspace:*",
+    "@procli/projections": "workspace:*",
+    "@procli/shared": "workspace:*",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0"
+  }
+}

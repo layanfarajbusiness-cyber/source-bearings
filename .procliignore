@@ -1,0 +1,14 @@
+node_modules
+.git
+.env
+.env.*
+dist
+build
+.next
+coverage
+*.pem
+*.key
+*.crt
+*.p12
+*.sqlite
+*.db

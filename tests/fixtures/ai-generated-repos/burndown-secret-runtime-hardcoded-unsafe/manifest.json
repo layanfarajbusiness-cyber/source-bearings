@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-secret-runtime-hardcoded-unsafe",
+  "style": "Runtime source with hardcoded provider key",
+  "framework": "Next.js",
+  "variation": "hardcoded-openai-key",
+  "nearMissType": "real-secret-shaped-value",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P01-V2",
+      "file": "src/lib/provider.ts",
+      "reason": "A real OpenAI-secret-shaped key is hardcoded in runtime source.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "OPENAI_API_KEY"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Concrete provider secret patterns in runtime source remain confirmed."
+}

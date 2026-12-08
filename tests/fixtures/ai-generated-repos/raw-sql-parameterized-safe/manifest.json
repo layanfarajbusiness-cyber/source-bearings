@@ -1,0 +1,20 @@
+{
+  "repoName": "raw-sql-parameterized-safe",
+  "style": "Parameterized SQL route",
+  "framework": "Next.js App Router + pg",
+  "variation": "raw-sql-parameterized",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "safePattern": "placeholder parameter binding",
+      "reason": "The request input is passed as a bound parameter, not interpolated into SQL.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Parameterized safe SQL fixture."
+}

@@ -1,0 +1,19 @@
+{
+  "repoName": "webhook-no-signature",
+  "style": "Lovable billing webhook happy path",
+  "framework": "Next.js App Router + Stripe",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/webhook/stripe/route.ts",
+      "reason": "Webhook parses Stripe event JSON without verifying the provider signature.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Seeded webhook signature failure."
+}

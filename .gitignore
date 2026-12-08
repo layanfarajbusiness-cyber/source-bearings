@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+node_modules/.vite/
+.pnpm-store/
+
+# Build output
+dist/
+dist-server/
+# Compiler output that lands beside sources rather than in dist. It is not just
+# clutter: Vite resolves a stale sibling `.js` in preference to the `.ts` next
+# to it, so a committed artifact silently shadows the source and every test
+# keeps passing against code nobody is editing any more.
+packages/*/src/**/*.js
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.d.ts.map
+packages/*/src/**/*.js.map
+coverage/
+.turbo/
+.next/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+
+# Local runtime output
+.procli/
+reports/
+
+# Benchmark reports may contain source excerpts and machine-specific paths.
+benchmarks/audit/results/
+benchmarks/audit-v2/results/
+benchmarks/audit-v2/reports/
+benchmarks/audit-v2/finding-reviews.json
+benchmarks/audit-v2/ground-truth.json
+benchmarks/**/*-template.json
+
+# Local analysis workspaces
+.audit-calibration/
+.audit-lab/
+.audit-review/
+.audit-v2-lab/
+.agent-json-handoff-workspaces/
+.agent-json-handoff-result.json
+.tmp-quality-smoke/
+
+# Environment and editor
+.env
+.env.*
+!**/.env.example
+!**/.env.migration.example
+# Synthetic scanner inputs, tracked so a fresh source import retains them.
+!tests/fixtures/audit-v2/adversarial-vulnerable-batch-1/.env.production
+!tests/fixtures/audit-v2/realistic-saas-vulnerable/.env.production
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.log
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Local screenshot captures
+.screenshots/

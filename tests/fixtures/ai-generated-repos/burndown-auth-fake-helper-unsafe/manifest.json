@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-auth-fake-helper-unsafe",
+  "style": "Private reports route with auth-looking helper that does not guard",
+  "framework": "Next.js App Router",
+  "variation": "fake-auth-helper",
+  "nearMissType": "auth-looking-helper",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/api/billing/route.ts",
+      "reason": "Billing report route calls a user-loading helper but never enforces authentication.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED",
+      "evidenceExpectation": "billing or invoice data"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Auth-looking helper names should not suppress unless they enforce auth."
+}

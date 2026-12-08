@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-ai-public-no-limiter",
+  "style": "Minimal AI chat route with no limiter",
+  "framework": "Next.js App Router",
+  "variation": "public-ai-no-limiter",
+  "nearMissType": "missing-pre-call-abuse-control",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "Public AI endpoint calls OpenAI without a pre-call limiter or quota check.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY",
+      "evidenceExpectation": "Check before operation: no"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "P12 should be visible but not launch-blocking when confidence is medium."
+}

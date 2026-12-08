@@ -1,0 +1,20 @@
+{
+  "repoName": "unsafe-redirect-login",
+  "style": "AI-generated login callback with optimistic redirect handling",
+  "framework": "Next.js App Router",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "reason": "Login callback redirects to a user-controlled next parameter without an allowlist.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Code-route open redirect is now a first-class Audit V2 finding."
+}

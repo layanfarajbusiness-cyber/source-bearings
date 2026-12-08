@@ -1,0 +1,22 @@
+{
+  "repoName": "open-redirect-query-param-unsafe",
+  "style": "Login callback trusts returnTo query parameter",
+  "framework": "Next.js App Router",
+  "variation": "open-redirect-query-param",
+  "nearMissType": "unsafe",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "reason": "returnTo query parameter flows directly into redirect sink.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "First-class open redirect positive fixture."
+}

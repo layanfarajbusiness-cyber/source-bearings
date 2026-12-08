@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Produce self-contained production deployments without copying the monorepo.
+injectWorkspacePackages: true
+forceLegacyDeploy: true
+syncInjectedDepsAfterScripts:
+  - build
+overrides:
+  adm-zip: ^0.6.1
+  postcss: ^8.5.23
+  sharp: ^0.35.6
+  'postcss>nanoid': ^3.3.18
+  'postcss>source-map-js': ^1.2.2
+  '@ts-morph/common>minimatch': ^11.0.8

@@ -1,0 +1,19 @@
+{
+  "repoName": "hardcoded-ai-key",
+  "style": "Replit-style helper with inline config",
+  "framework": "Next.js service module",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P01-V2",
+      "file": "src/lib/ai-client.ts",
+      "reason": "Runtime source contains a fake but provider-shaped OpenAI secret key pattern.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "The key is synthetic and not a real credential."
+}

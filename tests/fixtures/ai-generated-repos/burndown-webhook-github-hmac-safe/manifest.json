@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-webhook-github-hmac-safe",
+  "style": "GitHub webhook using raw body HMAC verification",
+  "framework": "Next.js App Router",
+  "variation": "non-payment-hmac",
+  "nearMissType": "non-payment-webhook-safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/github/webhook/route.ts",
+      "safePattern": "raw-body HMAC verification",
+      "reason": "The non-payment webhook uses raw body HMAC/timing-safe verification before processing.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Non-payment webhook verification should not become P09 noise."
+}

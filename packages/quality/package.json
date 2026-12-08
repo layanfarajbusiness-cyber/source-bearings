@@ -1,0 +1,71 @@
+{
+  "name": "@procli/quality",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Procli Quality engine: maintainability, typing, testing, architecture.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./classification": {
+      "types": "./dist/classification/index.d.ts",
+      "default": "./dist/classification/index.js"
+    },
+    "./project-model/import-graph": {
+      "types": "./dist/project-model/import-graph/index.d.ts",
+      "default": "./dist/project-model/import-graph/index.js"
+    },
+    "./rules/code-quality": {
+      "types": "./dist/rules/code-quality/index.d.ts",
+      "default": "./dist/rules/code-quality/index.js"
+    },
+    "./rules/configuration": {
+      "types": "./dist/rules/configuration/index.d.ts",
+      "default": "./dist/rules/configuration/index.js"
+    },
+    "./rules/cross-file": {
+      "types": "./dist/rules/cross-file/index.d.ts",
+      "default": "./dist/rules/cross-file/index.js"
+    },
+    "./rules/cross-file/project-model": {
+      "types": "./dist/rules/cross-file/project-model/index.d.ts",
+      "default": "./dist/rules/cross-file/project-model/index.js"
+    },
+    "./rules/maintainability": {
+      "types": "./dist/rules/maintainability/index.d.ts",
+      "default": "./dist/rules/maintainability/index.js"
+    },
+    "./rules/performance": {
+      "types": "./dist/rules/performance/index.d.ts",
+      "default": "./dist/rules/performance/index.js"
+    },
+    "./rules/testing": {
+      "types": "./dist/rules/testing/index.d.ts",
+      "default": "./dist/rules/testing/index.js"
+    },
+    "./rules/typescript": {
+      "types": "./dist/rules/typescript/index.d.ts",
+      "default": "./dist/rules/typescript/index.js"
+    },
+    "./rules/ui": {
+      "types": "./dist/rules/ui/index.d.ts",
+      "default": "./dist/rules/ui/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --noEmit false"
+  },
+  "dependencies": {
+    "@procli/shared": "workspace:*"
+  }
+}

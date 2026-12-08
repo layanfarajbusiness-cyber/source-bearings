@@ -1,0 +1,15 @@
+{
+  "batchId": "local-review",
+  "description": "Evaluate a local checkout you have permission to review.",
+  "repos": [
+    {
+      "id": "example-app",
+      "name": "Example application",
+      "repoPath": ".audit-lab/real-repos/example-app",
+      "commit": "REPLACE_WITH_COMMIT_SHA",
+      "frameworkTags": [],
+      "reviewPurpose": "Local regression review",
+      "enabled": false
+    }
+  ]
+}

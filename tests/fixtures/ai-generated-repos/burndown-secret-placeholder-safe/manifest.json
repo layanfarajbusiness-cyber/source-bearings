@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-secret-placeholder-safe",
+  "style": "Runtime source with obvious placeholder secret value",
+  "framework": "Next.js",
+  "variation": "placeholder-secret",
+  "nearMissType": "placeholder-value",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P01-V2",
+      "file": "src/lib/example.ts",
+      "safePattern": "obvious placeholder value",
+      "reason": "The string is a placeholder token, not a concrete credential.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Placeholder values should not create secret false positives."
+}

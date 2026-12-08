@@ -1,0 +1,17 @@
+{
+  "repoName": "supabase-saas-clean",
+  "style": "Lovable-style Supabase route with generated helper names",
+  "framework": "Next.js App Router + Supabase",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/projects/route.ts",
+      "safePattern": "Supabase query builder with authenticated user filter",
+      "reason": "The route uses Supabase query builder methods, not interpolated raw SQL."
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Messy naming and chained query builder calls should not look like raw SQL."
+}

@@ -1,0 +1,488 @@
+<div class="pc-page pc-rw pc-jn">
+<header class="pc-rw-header">
+<div class="pc-rw-header__text">
+<h1 class="pc-rw-header__title">Journeys</h1>
+<p class="pc-rw-header__description">Evidenced paths through the application: entry points, branches, outcomes, and the steps where the evidence stops.</p>
+</div>
+</header>
+<section class="pc-context-bar pc-journey-snapshot" aria-label="What was analysed">
+<div class="pc-context-bar__status pc-notice pc-notice--warning" role="status">
+<span class="pc-notice__title">Snapshot details unavailable</span> <span class="pc-notice__body">Source Bearings could not read which commit these journeys describe, so nothing here can be pinned to one. The paths below still come from an analysis; which one is not established.</span>
+</div>
+<p class="pc-context-bar__actions">
+<a class="pc-route-filters__link" href="/understand/workspace/p1/journeys">Check again</a>
+</p>
+</section>
+<section class="pc-journey-overview" aria-labelledby="pc-journey-overview-title">
+<h2 class="pc-visually-hidden" id="pc-journey-overview-title">Journey overview</h2>
+<dl class="pc-journey-figures">
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Screens analysed</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">7</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">States analysed</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">15</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Interactions found</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">12</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Resolved transitions</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">12</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Unresolved transitions</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">4</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Complete paths</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">1</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Partial paths</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">6</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Broken paths</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">1</span>
+</dd>
+</div>
+<div class="pc-journey-figures__item">
+<dt class="pc-journey-figures__label">Paths with too little evidence</dt>
+<dd class="pc-journey-figures__value">
+<span class="pc-count">1</span>
+</dd>
+</div>
+</dl>
+<details class="pc-jn-coverage">
+<summary class="pc-jn-coverage__summary">
+<span class="pc-jn-coverage__dot" aria-hidden="true">
+</span>Journey coverage</summary>
+<div class="pc-jn-coverage__body">
+<p class="pc-jn-coverage__headline">Procli read the screens, states and interactions in the analysed commit. Every path below was traced through destinations it could follow.</p>
+<ul class="pc-journey-limitations">
+<li class="pc-journey-limitations__item">
+<span class="pc-journey-limitations__sentence">Controls whose handler could not be followed are left out, so this screen may offer more than is listed.</span> <code class="pc-journey-limitations__code">CONTROLS_WITH_UNRESOLVED_HANDLERS_ARE_NOT_LISTED</code>
+</li>
+<li class="pc-journey-limitations__item">
+<span class="pc-journey-limitations__sentence">Some journeys were guessed from route names elsewhere in Source Bearings. They are withheld here, because a guess shown beside a declaration reads as one.</span> <code class="pc-journey-limitations__code">JOURNEY_SUBJECTS_INFERRED_FROM_ROUTE_NAMES_ARE_NOT_PRESENTED_AS_DECLARED</code>
+</li>
+<li class="pc-journey-limitations__item">
+<span class="pc-journey-limitations__sentence">States a running application has and the source never spells out — a spinner, a toast — cannot be read from files, so their absence here is not their absence from your product.</span> <code class="pc-journey-limitations__code">RUNTIME_ONLY_UI_STATES_NOT_PROVABLE_FROM_SOURCE</code>
+</li>
+</ul>
+</div>
+</details>
+</section>
+<div class="pc-rw-toolbar pc-jn-toolbar">
+<form class="pc-journey-filters" method="get" action="/understand/workspace/p1/journeys" role="search">
+<label class="pc-journey-filters__label" for="pc-journey-search">Search journeys</label>
+<span class="pc-journey-filters__icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<circle cx="11" cy="11" r="7">
+</circle>
+<path d="m20 20-3.5-3.5">
+</path>
+</svg>
+</span>
+<input class="pc-journey-filters__input" id="pc-journey-search" name="q" type="search" placeholder="Screen name, route, control label" value=""/>
+<button class="pc-journey-filters__submit" type="submit">Search</button>
+</form>
+<details class="pc-rw-menu pc-jn-menu">
+<summary class="pc-rw-menu__trigger">Completeness</summary>
+<div class="pc-rw-menu__panel">
+<fieldset class="pc-journey-filter-group">
+<legend class="pc-journey-filter-group__legend">Completeness</legend>
+<ul class="pc-journey-filter-group__list">
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?state=COMPLETE" aria-pressed="false" role="button">Complete</a>
+</li>
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?state=PARTIAL" aria-pressed="false" role="button">Partial</a>
+</li>
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?state=BROKEN" aria-pressed="false" role="button">Broken</a>
+</li>
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?state=UNKNOWN" aria-pressed="false" role="button">Too little evidence</a>
+</li>
+</ul>
+</fieldset>
+</div>
+</details>
+<details class="pc-rw-menu pc-jn-menu">
+<summary class="pc-rw-menu__trigger">Source</summary>
+<div class="pc-rw-menu__panel">
+<fieldset class="pc-journey-filter-group">
+<legend class="pc-journey-filter-group__legend">Source</legend>
+<ul class="pc-journey-filter-group__list">
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?source=EXTRACTED" aria-pressed="false" role="button">Traced from source</a>
+</li>
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?source=DECLARED" aria-pressed="false" role="button">Declared</a>
+</li>
+<li>
+<a class="pc-journey-filter-group__option" href="/understand/workspace/p1/journeys?source=SELECTED" aria-pressed="false" role="button">Your path search</a>
+</li>
+</ul>
+</fieldset>
+</div>
+</details>
+</div>
+<div class="pc-rw-layout pc-jn-layout" data-view="catalogue">
+<section class="pc-rw-panel pc-jn-catalogue" aria-labelledby="pc-journey-catalogue-title">
+<header class="pc-rw-panel__bar">
+<h2 class="pc-rw-panel__bartitle" id="pc-journey-catalogue-title">Journey catalogue</h2>
+<p class="pc-journey-catalogue__summary">Showing 9 of 9 journeys that match.</p>
+</header>
+<p class="pc-jn-catalogue__intro">Paths traced from source, journeys somebody declared, and the path searches you have run. Open one to see its storyboard.</p>
+<ul class="pc-journey-catalogue__list">
+<li class="pc-journey-row" data-completeness="BROKEN">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A17a7f2c8">
+<span class="pc-journey-row__name">Path from / stopping at Follow “Receipt”</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Orders</span>
+</a>
+<span class="pc-jn-badge" data-completeness="BROKEN">
+<span class="pc-jn-badge__glyph" aria-hidden="true">✕</span>Broken</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">6 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">6 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Unresolved</dt>
+<dd class="pc-journey-row__fact-value">1 unresolved</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="UNKNOWN">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_665c0735%3A195aad9d">
+<span class="pc-journey-row__name">Single screen at /account</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Account<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Account</span>
+</a>
+<span class="pc-jn-badge" data-completeness="UNKNOWN">
+<span class="pc-jn-badge__glyph" aria-hidden="true">?</span>Too little evidence</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">1 step</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">0 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A3721fcb1">
+<span class="pc-journey-row__name">Path from / stopping at Use “Cancel”</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Checkout</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">5 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">5 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Unresolved</dt>
+<dd class="pc-journey-row__fact-value">1 unresolved</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A02cd888c">
+<span class="pc-journey-row__name">Path from / stopping at Use “Retry”</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Checkout</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">5 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">5 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Unresolved</dt>
+<dd class="pc-journey-row__fact-value">1 unresolved</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3Adc455720">
+<span class="pc-journey-row__name">7-screen path beginning at /</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Products</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">7 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">7 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A09648bef">
+<span class="pc-journey-row__name">Path from / stopping at Follow “Payment terms”</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Checkout</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">5 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">5 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A53c52b5a">
+<span class="pc-journey-row__name">Path from / to Checkout — Error</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Checkout — Error</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">7 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">6 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="PARTIAL">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3Af1f8ac0b">
+<span class="pc-journey-row__name">Path from / to Products — Dialog open</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Products — Dialog open</span>
+</a>
+<span class="pc-jn-badge" data-completeness="PARTIAL">
+<span class="pc-jn-badge__glyph" aria-hidden="true">◐</span>Partial</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">4 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">1 branch</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+<li class="pc-journey-row" data-completeness="COMPLETE">
+<a class="pc-journey-row__link" href="/understand/workspace/p1/journeys?journey=journey%3Aexp_screen%3Asub_46bae594%3A71b61980">
+<span class="pc-journey-row__name">Path from / to Checkout — Success</span>
+<span class="pc-journey-row__path">
+<span class="pc-visually-hidden">Starts at </span>Home<span class="pc-journey-row__arrow" aria-hidden="true"> → </span>
+<span class="pc-visually-hidden">, ends at </span>Checkout — Success</span>
+</a>
+<span class="pc-jn-badge" data-completeness="COMPLETE">
+<span class="pc-jn-badge__glyph" aria-hidden="true">✓</span>Complete</span>
+<dl class="pc-journey-row__facts">
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Steps</dt>
+<dd class="pc-journey-row__fact-value">7 steps</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Branches</dt>
+<dd class="pc-journey-row__fact-value">6 branches</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Source</dt>
+<dd class="pc-journey-row__fact-value">Traced from source</dd>
+</div>
+<div class="pc-journey-row__fact">
+<dt class="pc-journey-row__fact-label">Application</dt>
+<dd class="pc-journey-row__fact-value">Storefront</dd>
+</div>
+</dl>
+</li>
+</ul>
+<footer class="pc-jn-catalogue__foot">
+<p class="pc-journey-note">No journey has been declared for this project. Every path in this catalogue was traced from source, and nothing here states what any of them was meant to achieve.</p>
+</footer>
+</section>
+<div class="pc-rw-stack pc-jn-side">
+<section class="pc-rw-panel pc-jn-explorer" aria-labelledby="pc-path-title">
+<header class="pc-rw-panel__bar">
+<h2 class="pc-rw-panel__bartitle" id="pc-path-title">Find a path</h2>
+</header>
+<div class="pc-jn-explorer__body">
+<p class="pc-jn-explorer__intro">Choose where a person starts and where you want them to end up. Source Bearings answers from the transitions it already established — it does not run your application to find out.</p>
+<form class="pc-path-explorer" method="get" action="/understand/workspace/p1/journeys">
+<div class="pc-path-explorer__field">
+<label class="pc-path-explorer__label" for="pc-path-from">Starting screen</label>
+<input class="pc-path-explorer__input" id="pc-path-from" name="from" type="text" list="pc-path-screens" autoComplete="off" placeholder="Screen name or URL" aria-describedby="pc-path-from-answer" value=""/>
+<label class="pc-path-explorer__label" for="pc-path-from-state">Starting state (optional)</label>
+<select class="pc-path-explorer__select" id="pc-path-from-state" name="fromstate">
+<option value="" selected="">Choose a screen first, then its states appear here</option>
+</select>
+</div>
+<div class="pc-path-explorer__field">
+<label class="pc-path-explorer__label" for="pc-path-to">Destination screen</label>
+<input class="pc-path-explorer__input" id="pc-path-to" name="to" type="text" list="pc-path-screens" autoComplete="off" placeholder="Screen name or URL" aria-describedby="pc-path-to-answer" value=""/>
+<label class="pc-path-explorer__label" for="pc-path-to-state">Destination state (optional)</label>
+<select class="pc-path-explorer__select" id="pc-path-to-state" name="tostate">
+<option value="" selected="">Choose a screen first, then its states appear here</option>
+</select>
+</div>
+<datalist id="pc-path-screens">
+<option value="Account — /account">
+</option>
+<option value="Home — /">
+</option>
+<option value="Cart — /cart">
+</option>
+<option value="Checkout — /checkout">
+</option>
+<option value="Orders — /orders/:orderId">
+</option>
+<option value="Products — /products">
+</option>
+<option value="Products — /products/:productId">
+</option>
+</datalist>
+<p class="pc-path-explorer__hint">Type a screen name or a URL such as /checkout. Every screen in this application is suggested as you type.</p>
+<div class="pc-path-explorer__actions">
+<button class="pc-path-explorer__submit" type="submit">Find the path</button>
+<a class="pc-path-explorer__reset" href="/understand/workspace/p1/journeys">Reset</a>
+</div>
+</form>
+<div class="pc-path-explorer__suggestions">
+<p class="pc-path-explorer__suggestions-title">Evidenced places to start</p>
+<ul class="pc-path-explorer__suggestions-list">
+<li>
+<a href="/understand/workspace/p1/journeys?from=exp_screen%3Asub_665c0735">/account</a>
+</li>
+<li>
+<a href="/understand/workspace/p1/journeys?from=exp_screen%3Asub_46bae594">/</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>

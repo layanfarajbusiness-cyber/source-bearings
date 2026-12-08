@@ -1,0 +1,20 @@
+{
+  "repoName": "open-redirect-enum-map-safe",
+  "style": "Login callback maps enum values to internal routes",
+  "framework": "Next.js App Router",
+  "variation": "open-redirect-enum-map",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P18-V2",
+      "file": "src/app/api/auth/callback/route.ts",
+      "safePattern": "enum map to internal routes",
+      "reason": "The user-controlled value selects from known internal route constants only.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Safe enum-map redirect fixture."
+}

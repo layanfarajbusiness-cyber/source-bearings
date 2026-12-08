@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-auth-dashboard-layout-safe",
+  "style": "Dashboard page protected by parent layout",
+  "framework": "Next.js App Router",
+  "variation": "layout-auth",
+  "nearMissType": "auth-in-layout",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/dashboard/settings/page.tsx",
+      "safePattern": "parent layout requires auth",
+      "reason": "The dashboard layout enforces auth for child pages.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Parent layouts are valid auth coverage for pages."
+}

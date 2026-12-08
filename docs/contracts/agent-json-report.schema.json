@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:source-bearings:schema:agent-json-report:3.0",
+  "title": "Source Bearings Compact Agent Remediation Report",
+  "type": "object",
+  "required": ["schemaVersion", "scan", "summary", "findings"],
+  "properties": {
+    "schemaVersion": { "const": "3.0" },
+    "scan": {
+      "type": "object",
+      "required": ["type", "complete", "filesAnalyzed"],
+      "properties": {
+        "type": { "enum": ["quality", "audit"] },
+        "complete": { "type": "boolean" },
+        "filesAnalyzed": { "type": "integer", "minimum": 0 },
+        "filesSkipped": { "type": "integer", "minimum": 1 },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "repository": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 7 }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "summary": {
+      "type": "object",
+      "required": ["score", "grade", "risk", "release", "findingCount"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "grade": { "enum": ["A", "B", "C", "D", "F"] },
+        "risk": { "enum": ["critical", "high", "medium", "low", "none", "unknown"] },
+        "release": { "enum": ["blocked", "review_required", "not_blocked", "not_applicable"] },
+        "findingCount": { "type": "integer", "minimum": 0 },
+        "confirmedFindingCount": { "type": "integer", "minimum": 0 },
+        "likelyFindingCount": { "type": "integer", "minimum": 0 },
+        "reviewFindingCount": { "type": "integer", "minimum": 0 },
+        "unprovenFindingCount": { "type": "integer", "minimum": 0 },
+        "provisional": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "severity",
+        "priority",
+        "certainty",
+        "estimatedFalsePositiveRiskPercent",
+        "problem",
+        "impact",
+        "recommendation",
+        "verification"
+      ],
+      "oneOf": [
+        { "required": ["file", "line"] },
+        { "required": ["locations"] }
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(SEC|QUAL)-[0-9]{3}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["critical", "high", "medium", "low"] },
+        "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "certainty": { "enum": ["confirmed", "likely", "needs_review"] },
+        "findingStatus": { "enum": ["CONFIRMED", "LIKELY", "REVIEW", "UNPROVEN", "SUPPRESSED"] },
+        "scoreImpact": { "enum": ["STRONG", "MODERATE", "LIGHT", "NONE"] },
+        "userFacingGroup": {
+          "enum": [
+            "confirmed_issues",
+            "likely_issues",
+            "review_items",
+            "suppressed_safe_patterns"
+          ]
+        },
+        "evidenceComplete": { "type": "boolean" },
+        "safePatternsChecked": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "safePatternsFound": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "whyProcliBelievesThisIsReal": { "type": "string", "minLength": 1 },
+        "whyThisIsOnlyReview": { "type": "string", "minLength": 1 },
+        "estimatedFalsePositiveRiskPercent": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "falsePositiveReason": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "file": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 },
+        "endLine": { "type": "integer", "minimum": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "locations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["file", "line"],
+            "properties": {
+              "file": { "type": "string", "minLength": 1 },
+              "line": { "type": "integer", "minimum": 1 },
+              "column": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "problem": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "impact": { "type": "string", "minLength": 1 },
+        "recommendation": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "verification": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/contracts" },
+    { "path": "packages/observability" },
+    { "path": "packages/quality" },
+    { "path": "packages/audit" },
+    { "path": "packages/api-client" },
+    { "path": "packages/analysis" },
+    { "path": "packages/domain" },
+    { "path": "packages/persistence" },
+    { "path": "packages/authorization" },
+    { "path": "packages/projections" },
+    { "path": "packages/application" },
+    { "path": "packages/github" },
+    { "path": "packages/testing" },
+    { "path": "packages/ui" },
+    { "path": "apps/api" },
+    { "path": "apps/worker" },
+    { "path": "apps/cli" }
+  ]
+}

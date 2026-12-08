@@ -1,0 +1,1122 @@
+/**
+ * Builder Only → Gaps.
+ *
+ * Built on the shared primitives in routes-workspace.css (`.pc-rw-*`), and
+ * arranged the way Routes is: the title with the snapshot comparison beside
+ * it, four counts, one line of what was analysed, the tabs and the filters,
+ * then the causes on the left and the open finding in a sticky panel on the
+ * right.
+ *
+ * Everything new is prefixed `.pc-gaps-` and scoped under `.pc-gaps`, so the
+ * older `.pc-gap-*` rules in builder-only.css keep working for anything that
+ * still renders them. Colour comes only from the existing tokens, and it only
+ * ever follows a word — nothing here carries meaning by tint alone. Nothing
+ * animates, which is the simplest way to respect a reduced-motion preference.
+ */
+
+.pc-gaps {
+  --gaps-detail-top: calc(var(--pc-topbar-height) + 12px);
+}
+
+/* --------------------------------------------------------------- glyphs */
+
+.pc-gaps-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-icon[data-classification='CONFIRMED_DEFECT'] {
+  color: var(--pc-critical);
+}
+
+.pc-gaps-icon[data-classification='PROBABLE_CONCERN'] {
+  color: var(--pc-warning);
+}
+
+.pc-gaps-icon[data-classification='INFORMATIONAL'] {
+  color: var(--pc-violet);
+}
+
+.pc-gaps-chevron {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--pc-text-subtle);
+}
+
+/* --------------------------------------------- the snapshot comparison */
+
+.pc-gaps-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 10px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+}
+
+.pc-gaps-compare__title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-compare__counts {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pc-text);
+}
+
+.pc-gaps-compare__link {
+  color: var(--pc-text);
+  text-decoration: none;
+}
+
+.pc-gaps-compare__link:hover {
+  color: var(--pc-violet);
+  text-decoration: underline;
+}
+
+.pc-gaps-compare__sep {
+  color: var(--pc-text-subtle);
+  font-weight: 400;
+}
+
+.pc-gaps-compare .pc-gap-count__unavailable {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text);
+}
+
+.pc-gaps-compare .pc-gap-count__reason {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------------------ the tiles */
+
+.pc-gaps-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-gaps-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+  box-shadow: var(--pc-shadow-sm);
+  color: var(--pc-text);
+  text-decoration: none;
+}
+
+.pc-gaps-tile:hover {
+  border-color: var(--pc-border-strong);
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-tile:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 2px;
+}
+
+/* The chosen tile is a filter the list is under: bar and weight as well as
+   tint, so it reads on a monochrome screen. */
+.pc-gaps-tile[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--pc-violet) 45%, transparent);
+  background: var(--pc-violet-soft);
+  box-shadow: inset 3px 0 0 var(--pc-violet);
+}
+
+.pc-gaps-tile > .pc-gaps-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pc-neutral-soft);
+}
+
+.pc-gaps-tile[data-classification='CONFIRMED_DEFECT'] > .pc-gaps-icon {
+  background: var(--pc-critical-soft);
+}
+
+.pc-gaps-tile[data-classification='PROBABLE_CONCERN'] > .pc-gaps-icon {
+  background: var(--pc-warning-soft);
+}
+
+.pc-gaps-tile[data-classification='INFORMATIONAL'] > .pc-gaps-icon {
+  background: var(--pc-violet-soft);
+}
+
+.pc-gaps-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pc-gaps-tile__value {
+  font-size: 26px;
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* A count that could not be established is a sentence, sized as prose. */
+.pc-gaps-tile[data-unavailable='true'] .pc-gaps-tile__value {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.pc-gaps-tile .pc-gap-count__unavailable {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--pc-text);
+}
+
+.pc-gaps-tile .pc-gap-count__reason {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pc-gaps-tile__label {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--pc-text-muted);
+}
+
+/* ------------------------------------------------ what was analysed */
+
+.pc-gaps-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-surface);
+}
+
+.pc-gaps-strip__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.pc-gaps-strip__fact {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pc-gaps-strip__fact dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-strip__fact dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text);
+}
+
+.pc-gaps-strip__fact code {
+  font-family: var(--pc-font-mono);
+  font-size: 12.5px;
+}
+
+.pc-gaps-strip__missing {
+  color: var(--pc-text-subtle);
+  font-weight: 500;
+}
+
+.pc-gaps-strip__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pc-gaps-strip__state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pc-warning);
+}
+
+.pc-gaps-strip__state[data-state='AVAILABLE']::before {
+  background: var(--pc-ready);
+}
+
+/* ---------------------------------------------------------------- tabs */
+
+.pc-gaps .pc-gap-tabs ul {
+  margin: 0;
+}
+
+.pc-gaps .pc-view-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-gaps .pc-view-tabs__tab {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.pc-gaps .pc-view-tabs__tab:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------- toolbar */
+
+.pc-gaps-toolbar .pc-rw-menu__trigger[data-active='true'] {
+  border-color: var(--pc-violet);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-gaps-menu .pc-rw-menu__panel {
+  min-width: 260px;
+}
+
+.pc-gaps-menu .pc-gap-facet {
+  padding: 0;
+  border: 0;
+}
+
+.pc-gaps-menu .pc-gap-facet__list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.pc-gaps-menu .pc-gap-chip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--pc-radius-sm);
+  background: transparent;
+  color: var(--pc-text);
+  font-size: 13px;
+}
+
+.pc-gaps-menu .pc-gap-chip:hover {
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-menu .pc-gap-chip[data-active='true'] {
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+  box-shadow: inset 3px 0 0 var(--pc-violet);
+}
+
+.pc-gaps-menu__note {
+  margin: 8px 4px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--pc-text-subtle);
+  white-space: normal;
+}
+
+.pc-gaps-search {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 260px;
+  max-width: 380px;
+  margin: 0 0 0 auto;
+}
+
+.pc-gaps-search .pc-gap-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pc-gaps-search__icon {
+  position: absolute;
+  left: 11px;
+  display: inline-flex;
+  color: var(--pc-text-subtle);
+  pointer-events: none;
+}
+
+.pc-gaps-search .pc-gap-search__input {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px 10px 6px 34px;
+  font-size: 13.5px;
+}
+
+.pc-gaps-search .pc-gap-search__submit {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-color: var(--pc-border-strong);
+  background: var(--pc-surface);
+  color: var(--pc-text);
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------- layout */
+
+.pc-gaps-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* The finding stays in view while the list scrolls. */
+.pc-gaps-layout > .pc-rw-panel:last-child {
+  position: sticky;
+  top: var(--gaps-detail-top);
+  max-height: calc(100vh - var(--gaps-detail-top) - 12px);
+  overflow: auto;
+}
+
+@media (max-width: 1180px) {
+  .pc-gaps-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pc-gaps-layout > .pc-rw-panel:last-child {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* One column: the open finding comes first, so choosing a cause shows it
+     without a scroll past the whole list. With nothing chosen, the idle
+     panel would only push the list down, so it goes. */
+  .pc-gaps-layout[data-selected='true'] > .pc-rw-panel:last-child {
+    order: -1;
+  }
+
+  .pc-gaps-detail-idle {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .pc-gaps-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pc-gaps .pc-rw-header__aside,
+  .pc-gaps-compare {
+    width: 100%;
+    max-width: none;
+  }
+
+  .pc-gaps-search {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .pc-gaps-tile {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pc-gaps-tile > .pc-gaps-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pc-gaps-tile .pc-gaps-chevron {
+    display: none;
+  }
+
+  .pc-gaps-tile__value {
+    font-size: 22px;
+  }
+
+  .pc-gaps .pc-view-tabs__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .pc-gaps .pc-view-tabs__tab {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+}
+
+/* ------------------------------------------------------------ the list */
+
+.pc-gaps-list .pc-rw-panel__bar .pc-gap-count-line {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.pc-gaps-list__body {
+  padding: 4px 0 8px;
+}
+
+.pc-gaps-list .pc-gap-group {
+  margin: 0;
+  padding: 10px 0 4px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-gaps-list .pc-gap-group:last-child {
+  border-bottom: 0;
+}
+
+.pc-gaps-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 0 14px 6px;
+}
+
+.pc-gaps-list .pc-gap-group__heading {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 680;
+}
+
+.pc-gaps-list .pc-gap-group__purpose {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-list .pc-gap-group[data-empty='true'] .pc-gap-empty {
+  margin: 0;
+  padding: 0 14px 8px;
+  font-size: 12.5px;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-list .pc-gap-empty {
+  padding: 0 14px;
+}
+
+.pc-gaps-list .pc-gap-list {
+  gap: 0;
+  padding: 0 6px;
+}
+
+.pc-gaps-row.pc-gap-row {
+  position: relative;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius-sm);
+  background: transparent;
+}
+
+.pc-gaps-row.pc-gap-row:hover {
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-row > article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+}
+
+.pc-gaps-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-gaps-row .pc-gap-row__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* The whole row answers a click, not only the words of its title. */
+.pc-gaps-row .pc-gap-row__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.pc-gaps-row .pc-gap-row__title a:focus-visible {
+  outline: none;
+}
+
+.pc-gaps-row .pc-gap-row__title a:focus-visible::after {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: -2px;
+}
+
+.pc-gaps-row__meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-row__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  max-width: 45%;
+}
+
+.pc-gaps-row .pc-gap-badge,
+.pc-gaps-detail .pc-gap-badge {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+/* The chosen row: tint, a bar and weight, like the selected route. */
+.pc-gaps-row.pc-gap-row[data-selected='true'] {
+  border-color: color-mix(in srgb, var(--pc-violet) 45%, transparent);
+  background: var(--pc-violet-soft);
+  box-shadow: inset 3px 0 0 var(--pc-violet);
+}
+
+.pc-gaps-row[data-selected='true'] .pc-gap-row__title a {
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-gaps-list .pc-gap-pager {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--pc-border);
+}
+
+@media (max-width: 720px) {
+  .pc-gaps-row > article {
+    flex-wrap: wrap;
+  }
+
+  .pc-gaps-row__text {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .pc-gaps-row__pills {
+    max-width: none;
+    justify-content: flex-start;
+    padding-left: 28px;
+  }
+
+  .pc-gaps-row .pc-gaps-chevron {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------- the detail */
+
+.pc-gaps-detail {
+  container-type: inline-size;
+}
+
+.pc-gaps-detail .pc-rw-panel__titlerow {
+  align-items: flex-start;
+}
+
+.pc-gaps-detail .pc-rw-panel__titlerow > .pc-gaps-icon {
+  margin-top: 2px;
+}
+
+.pc-gaps-detail__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.pc-gaps-detail__summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-detail__body {
+  padding: 14px 16px;
+}
+
+.pc-gaps-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.pc-gaps-detail__section {
+  min-width: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+@container (min-width: 620px) {
+  .pc-gaps-detail__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-gaps-detail__section:nth-child(odd):not(.pc-gaps-detail__section--wide) {
+    border-right: 1px solid var(--pc-border);
+  }
+
+  .pc-gaps-detail__section--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.pc-gaps-detail__section h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-detail__section > p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--pc-text);
+}
+
+.pc-gaps-detail__section > .pc-gap-note,
+.pc-gaps-detail__section > .pc-gap-empty {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-detail__section .pc-gap-limits {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* What is affected: counts first, like the tiles. */
+.pc-gaps-affected {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pc-gaps-affected__count {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 8px 10px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-affected__count dt {
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-affected__count dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The impact tree: one level per kind of place, joined by arrows. */
+.pc-gaps-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-gaps-tree__level {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-gaps-tree__level + .pc-gaps-tree__level::before {
+  content: '↓';
+  display: block;
+  padding-left: 12px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-tree__kind {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-tree__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-gaps-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius-pill);
+  background: var(--pc-surface);
+  color: var(--pc-text);
+  font-size: 12.5px;
+  font-weight: 560;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.pc-gaps-chip:hover {
+  border-color: var(--pc-violet);
+  color: var(--pc-violet-on-soft);
+}
+
+a.pc-gaps-chip:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: 1px;
+}
+
+.pc-gaps-chip--cause {
+  align-self: flex-start;
+  border-color: color-mix(in srgb, var(--pc-violet) 45%, transparent);
+  background: var(--pc-violet-soft);
+  color: var(--pc-violet-on-soft);
+}
+
+.pc-gaps-chip__meta {
+  font-family: var(--pc-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--pc-text-muted);
+}
+
+/* Expected and found: a small key/value grid. */
+.pc-gaps-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 16px;
+  margin: 8px 0 0;
+}
+
+.pc-gaps-facts > div {
+  min-width: 0;
+}
+
+.pc-gaps-facts dt {
+  font-size: 12px;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-facts dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--pc-text);
+  overflow-wrap: anywhere;
+}
+
+/* Evidence as cards. */
+.pc-gaps-evidence.pc-gap-evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pc-gaps-evidence__card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-evidence__file {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--pc-text);
+  overflow-wrap: anywhere;
+}
+
+.pc-gaps-evidence__card .pc-gap-evidence__path {
+  font-family: var(--pc-font-mono);
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pc-gaps-evidence__card .pc-gap-evidence__label,
+.pc-gaps-evidence__card .pc-gap-evidence__withheld {
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.pc-gaps-steps li + li {
+  margin-top: 4px;
+}
+
+/* The reconciliation and duplication that belong to this finding. */
+.pc-gaps-embedded {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-gaps-embedded__head h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+}
+
+.pc-gaps-section__description {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-embedded .pc-gaps-section__description {
+  margin-top: 4px;
+}
+
+.pc-gaps-embedded .pc-gap-note {
+  margin: 8px 0;
+  font-size: 12.5px;
+}
+
+.pc-gaps .pc-recon {
+  margin: 12px 0 0;
+}
+
+.pc-gaps .pc-recon__title {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.pc-gaps-tablewrap {
+  overflow-x: auto;
+}
+
+.pc-gaps .pc-recon__table,
+.pc-gaps .pc-gap-coverage {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pc-gaps .pc-recon__table th,
+.pc-gaps .pc-gap-coverage thead th {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--pc-text-subtle);
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps .pc-recon__caption,
+.pc-gaps .pc-gap-coverage__caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--pc-text-muted);
+}
+
+/* Outcome pills follow the word: broken outcomes take the critical tone,
+   uncompared ones the warning tone, matches stay quiet. */
+.pc-gaps .pc-recon__outcome[data-field-status='MISSING_ON_BACKEND'],
+.pc-gaps .pc-recon__outcome[data-field-status='MISSING_ON_FRONTEND'],
+.pc-gaps .pc-recon__outcome[data-field-status='TYPE_CONFLICT'],
+.pc-gaps .pc-recon__outcome[data-field-status='CONSTRAINT_CONFLICT'] {
+  background: var(--pc-critical-soft);
+  color: var(--pc-critical);
+}
+
+.pc-gaps .pc-recon__outcome[data-field-status='RENAMED'],
+.pc-gaps .pc-recon__outcome[data-field-status='UNRESOLVED'],
+.pc-gaps .pc-recon__outcome[data-field-status='UNAVAILABLE'] {
+  background: var(--pc-warning-soft);
+  color: var(--pc-text);
+}
+
+.pc-gaps .pc-recon__outcome[data-field-status='MATCHED'] {
+  background: var(--pc-ready-soft);
+  color: var(--pc-text);
+}
+
+.pc-gaps .pc-gap-badge[data-coverage='AVAILABLE'] {
+  background: var(--pc-ready-soft);
+  color: var(--pc-text);
+}
+
+.pc-gaps .pc-gap-badge[data-coverage='PARTIAL'] {
+  background: var(--pc-warning-soft);
+  color: var(--pc-text);
+}
+
+.pc-gaps .pc-gap-badge[data-coverage='UNAVAILABLE'] {
+  background: var(--pc-critical-soft);
+  color: var(--pc-critical);
+}
+
+/* Your notes: closed at the foot of the finding until wanted. */
+.pc-gaps-notes {
+  border-top: 0;
+}
+
+.pc-gaps-notes__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pc-gaps-notes__summary::-webkit-details-marker {
+  display: none;
+}
+
+.pc-gaps-notes__summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--pc-text-muted);
+  border-bottom: 1.5px solid var(--pc-text-muted);
+  transform: rotate(-45deg);
+  flex: none;
+}
+
+.pc-gaps-notes[open] > .pc-gaps-notes__summary::before {
+  transform: rotate(45deg);
+}
+
+.pc-gaps-notes__summary:hover {
+  background: var(--pc-surface-muted);
+}
+
+.pc-gaps-notes__summary:focus-visible {
+  outline: 2px solid var(--pc-violet);
+  outline-offset: -2px;
+}
+
+.pc-gaps-notes__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.pc-gaps-notes__state {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pc-text-muted);
+}
+
+.pc-gaps-notes__body {
+  padding: 0 16px 16px;
+}
+
+.pc-gaps-notes__body > .pc-gap-note:first-child {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------- standalone sections */
+
+.pc-gaps-section .pc-rw-panel__bar {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pc-gaps-section__body {
+  padding: 14px 16px 16px;
+}
+
+.pc-gaps-section__body > .pc-gap-note:first-child {
+  margin-top: 0;
+}
+
+.pc-gaps .pc-dup {
+  margin: 12px 0 0;
+}
+
+.pc-gaps-section__body .pc-gap-note,
+.pc-gaps-section__body .pc-gap-count-line {
+  font-size: 13px;
+}
+
+.pc-gaps-section__body .pc-gap-count-line {
+  margin: 0 0 4px;
+}

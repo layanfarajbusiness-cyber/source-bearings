@@ -1,0 +1,20 @@
+{
+  "repoName": "raw-sql-orderby-allowlist-safe",
+  "style": "Raw SQL with allowlisted ORDER BY field",
+  "framework": "Next.js App Router + Prisma",
+  "variation": "raw-sql-orderby-allowlist",
+  "nearMissType": "safe",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "safePattern": "enum map to known order columns",
+      "reason": "The user-controlled sort key selects only from known column constants.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Allowlisted dynamic SQL identifier fixture."
+}

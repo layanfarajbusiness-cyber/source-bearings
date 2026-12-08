@@ -1,0 +1,52 @@
+{
+  "repoName": "messy-ai-saas-mixed",
+  "style": "Mixed AI-built SaaS with safe and unsafe routes side by side",
+  "framework": "Next.js App Router + Clerk + Stripe + Supabase",
+  "intendedSafetyProfile": "mixed",
+  "expectedFindings": [
+    {
+      "ruleId": "P08-V2",
+      "file": "src/app/api/admin/export/route.ts",
+      "reason": "Admin export route returns sensitive user data without a visible authorization check.",
+      "expectedSeverity": "critical",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true
+    },
+    {
+      "ruleId": "P11-V2",
+      "file": "src/app/api/upload/route.ts",
+      "reason": "Upload route persists a user file without size or type checks.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true
+    }
+  ],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/dashboard/page.tsx",
+      "safePattern": "Clerk proxy matcher protects dashboard",
+      "reason": "The private-looking dashboard is protected centrally."
+    },
+    {
+      "ruleId": "P03-V2",
+      "file": ".env.example",
+      "safePattern": "template env file only",
+      "reason": "Template env files should not be treated as runtime secret files."
+    },
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "safePattern": "checkUserRateLimit before AI call",
+      "reason": "The public AI route consumes quota before the provider call."
+    },
+    {
+      "ruleId": "P09-V2",
+      "file": "src/app/api/webhook/stripe/route.ts",
+      "safePattern": "Stripe signature verification",
+      "reason": "The webhook verifies the raw Stripe signature before handling events."
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Mixed fixture proves safe patterns and real seeded issues can coexist."
+}

@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-raw-sql-parameterized-safe",
+  "style": "Search route using parameterized raw query",
+  "framework": "Next.js App Router + Prisma",
+  "variation": "parameterized-raw-sql",
+  "nearMissType": "safe-parameterization",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "safePattern": "parameterized queryRaw template",
+      "reason": "User input is bound as a parameter rather than interpolated into unsafe SQL.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Parameterized raw SQL should not be reported as interpolation."
+}

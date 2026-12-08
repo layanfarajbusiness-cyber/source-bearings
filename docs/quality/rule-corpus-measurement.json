@@ -1,0 +1,360 @@
+{
+  "generatedFrom": "tests/quality/display-policy/display-policy-cases.ts",
+  "caseCount": 44,
+  "totalFindings": 404,
+  "precisionByRule": {
+    "B-007": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 1,
+      "falseNegatives": 0,
+      "precision": 0.5,
+      "recall": 1
+    },
+    "B-008": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "B-012": {
+      "positives": 2,
+      "negatives": 1,
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "B-013": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "C-004": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "D-002": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "D-006": {
+      "positives": 2,
+      "negatives": 1,
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "D-008": {
+      "positives": 2,
+      "negatives": 1,
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "D-010": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "E-001": {
+      "positives": 1,
+      "negatives": 0,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "E-009": {
+      "positives": 0,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "E-015": {
+      "positives": 1,
+      "negatives": 0,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "E-018": {
+      "positives": 0,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "M-001": {
+      "positives": 1,
+      "negatives": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 1,
+      "precision": null,
+      "recall": 0
+    },
+    "M-005": {
+      "positives": 0,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "M-006": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 1,
+      "falseNegatives": 0,
+      "precision": 0.5,
+      "recall": 1
+    },
+    "M-008": {
+      "positives": 0,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "M-009": {
+      "positives": 0,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "R-016": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "R-020": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 1,
+      "precision": null,
+      "recall": 0
+    },
+    "U-009": {
+      "positives": 1,
+      "negatives": 0,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "U-010": {
+      "positives": 1,
+      "negatives": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 1,
+      "precision": null,
+      "recall": 0
+    },
+    "U-014": {
+      "positives": 2,
+      "negatives": 1,
+      "truePositives": 2,
+      "falsePositives": 1,
+      "falseNegatives": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1
+    },
+    "U-015": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "X-006": {
+      "positives": 1,
+      "negatives": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "familyCoFiring": {
+    "any-typing": [
+      "C-010",
+      "E-001"
+    ],
+    "ts-suppression": [
+      "C-011",
+      "E-014",
+      "E-015"
+    ],
+    "oversized-unit": [
+      "B-001"
+    ],
+    "excessive-nesting": [
+      "C-007",
+      "M-006",
+      "U-012"
+    ],
+    "inline-styles": [
+      "B-006"
+    ],
+    "hardcoded-colors": [
+      "U-009"
+    ],
+    "missing-loading-state": [
+      "B-007",
+      "U-014"
+    ],
+    "data-access-in-view": [
+      "B-002",
+      "D-008"
+    ],
+    "validation-boundary": [
+      "D-006",
+      "D-007"
+    ],
+    "server-client-boundary": [
+      "B-012",
+      "X-006",
+      "X-901"
+    ]
+  },
+  "otherRulesOnSubject": {
+    "any-typing": [
+      "T-001",
+      "X-004"
+    ],
+    "ts-suppression": [
+      "X-004"
+    ],
+    "oversized-unit": [
+      "B-003",
+      "B-011",
+      "B-016",
+      "C-006",
+      "C-013",
+      "D-002",
+      "M-005",
+      "P-003",
+      "R-021",
+      "T-001",
+      "U-013",
+      "U-014",
+      "U-015",
+      "X-004"
+    ],
+    "excessive-nesting": [
+      "B-003",
+      "B-011",
+      "B-016",
+      "P-003",
+      "T-001",
+      "X-004"
+    ],
+    "inline-styles": [
+      "C-013",
+      "E-005",
+      "T-001",
+      "U-009",
+      "X-004"
+    ],
+    "hardcoded-colors": [
+      "B-003",
+      "T-001",
+      "X-004"
+    ],
+    "missing-loading-state": [
+      "B-002",
+      "B-008",
+      "B-016",
+      "D-002",
+      "E-004",
+      "P-001",
+      "P-003",
+      "R-019",
+      "R-021",
+      "T-001",
+      "U-015",
+      "X-004"
+    ],
+    "data-access-in-view": [
+      "B-007",
+      "B-008",
+      "B-012",
+      "B-016",
+      "D-001",
+      "D-002",
+      "E-004",
+      "P-001",
+      "P-003",
+      "R-021",
+      "T-001",
+      "U-014",
+      "U-015",
+      "X-004"
+    ],
+    "validation-boundary": [
+      "D-011",
+      "D-015",
+      "T-001",
+      "T-011"
+    ],
+    "server-client-boundary": [
+      "B-011",
+      "T-001",
+      "X-004"
+    ]
+  }
+}

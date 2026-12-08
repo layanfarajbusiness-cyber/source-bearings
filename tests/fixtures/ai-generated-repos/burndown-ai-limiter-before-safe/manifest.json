@@ -1,0 +1,21 @@
+{
+  "repoName": "burndown-ai-limiter-before-safe",
+  "style": "AI chat route with pre-call limiter",
+  "framework": "Next.js App Router",
+  "variation": "pre-call-limiter",
+  "nearMissType": "safe-pre-call-control",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "safePattern": "checkRateLimit before OpenAI call",
+      "reason": "The limiter runs before the expensive provider call.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "expectedScoreBand": { "min": 95, "max": 100 },
+  "notes": "Pre-call rate limits should suppress P12."
+}

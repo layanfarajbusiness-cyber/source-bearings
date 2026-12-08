@@ -1,0 +1,17 @@
+{
+  "repoName": "clerk-dashboard-clean",
+  "style": "v0-style dashboard shell with route protection in proxy",
+  "framework": "Next.js App Router + Clerk",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P04-V2",
+      "file": "src/app/dashboard/page.tsx",
+      "safePattern": "Clerk proxy matcher protects /dashboard",
+      "reason": "The dashboard page looks private but is covered by Clerk auth middleware."
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Dashboard page itself has no local auth guard; protection is centralized."
+}

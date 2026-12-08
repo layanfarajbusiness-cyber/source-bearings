@@ -1,0 +1,58 @@
+{
+  "id": "secure-saas",
+  "name": "Secure SaaS",
+  "description": "A secure SaaS fixture used to prove audit-v2 does not create launch-blocking false positives when authentication, ownership checks, validation, rate limiting, server-only boundaries, security headers, dependency posture, and Supabase controls are visibly present.",
+  "fixturePath": "tests/fixtures/audit-v2/secure-saas",
+  "tags": [
+    "secure",
+    "false-positive-control",
+    "saas",
+    "audit-v2"
+  ],
+  "expectedFindings": [],
+  "forbiddenFindings": [
+    {
+      "patternId": "P04-V2",
+      "filePath": "src/app/api/users/route.ts",
+      "reason": "The users route has visible server-side authentication and must not be reported as a private route without auth."
+    },
+    {
+      "patternId": "P04-V2",
+      "filePath": "src/app/api/posts/[id]/route.ts",
+      "reason": "The post detail route has visible server-side authentication and must not be reported as a private route without auth."
+    },
+    {
+      "patternId": "P04-V2",
+      "filePath": "src/app/api/ai/route.ts",
+      "reason": "The AI route has visible server-side authentication and must not be reported as a private route without auth."
+    },
+    {
+      "patternId": "P06-V2",
+      "filePath": "src/app/api/posts/[id]/route.ts",
+      "reason": "The post route scopes access by the authenticated user and must not be reported as IDOR."
+    },
+    {
+      "patternId": "P07-V2",
+      "filePath": "src/app/api/posts/[id]/route.ts",
+      "reason": "The post route validates request input before write operations."
+    },
+    {
+      "patternId": "P12-V2",
+      "filePath": "src/app/api/ai/route.ts",
+      "reason": "The AI route performs visible rate limiting before the expensive provider operation."
+    },
+    {
+      "patternId": "P15-V2",
+      "filePath": "src/app/admin/page.tsx",
+      "reason": "The admin page must not be treated as exposing server-only privileged modules to the client."
+    }
+  ],
+  "expectedRuntime": {
+    "maxLaunchBlockingFindings": 0,
+    "maxHighConfidenceFalsePositives": 0,
+    "requireAstModel": true,
+    "requireClientBoundaryModel": true,
+    "requireNoClientBoundaryRisks": true,
+    "requireNoCrossFileTaintFlows": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "vulnerable-saas",
+  "name": "Vulnerable SaaS",
+  "description": "A deliberately vulnerable SaaS fixture used to prove audit-v2 detects launch-blocking risks across authentication, client-trusted authorization, ownership, validation, expensive provider abuse, client/server boundaries, security configuration, dependency posture, and experimental cross-file taint.",
+  "fixturePath": "tests/fixtures/audit-v2/vulnerable-saas",
+  "tags": [
+    "vulnerable",
+    "true-positive-control",
+    "saas",
+    "audit-v2",
+    "launch-blocking"
+  ],
+  "expectedFindings": [
+    {
+      "patternId": "P04-V2",
+      "filePath": "src/app/api/users/route.ts",
+      "severity": "critical",
+      "reason": "The users API route performs privileged user actions without a visible server-side authentication guard."
+    },
+    {
+      "patternId": "P10-V2",
+      "filePath": "src/app/api/users/route.ts",
+      "severity": "critical",
+      "reason": "The route trusts body.role from client-controlled input for an admin decision."
+    },
+    {
+      "patternId": "P07-V2",
+      "filePath": "src/app/api/users/route.ts",
+      "severity": "high",
+      "reason": "The route writes request body fields into the database without visible validation."
+    },
+    {
+      "patternId": "P06-V2",
+      "filePath": "src/app/api/posts/[id]/route.ts",
+      "severity": "high",
+      "reason": "The route uses a request-controlled id without visible ownership scoping."
+    },
+    {
+      "patternId": "P12-V2",
+      "filePath": "src/app/api/ai/route.ts",
+      "severity": "high",
+      "reason": "The AI route performs an expensive provider action without visible rate limiting before execution."
+    },
+    {
+      "patternId": "P20-V2",
+      "filePath": "next.config.js",
+      "severity": "high",
+      "reason": "The Next.js configuration is expected to expose missing or unsafe security header posture."
+    },
+    {
+      "patternId": "P21-V2",
+      "filePath": "package.json",
+      "severity": "high",
+      "reason": "The dependency posture is expected to include launch-relevant dependency risk."
+    }
+  ],
+  "expectedCrossFileFlows": [
+    {
+      "entryFilePath": "src/app/api/users/route.ts",
+      "targetFilePath": "src/lib/user-service.ts",
+      "riskKind": "client_trusted_role",
+      "severity": "critical",
+      "reason": "The users route passes request body into updateUserRole, and the imported service trusts input.role for an admin decision."
+    }
+  ],
+  "forbiddenFindings": [],
+  "expectedRuntime": {
+    "minLaunchBlockingFindings": 1,
+    "minHighSeverityFindings": 1,
+    "minCriticalFindings": 1,
+    "requireAstModel": true,
+    "requireClientBoundaryModel": true,
+    "requireCrossFileTaintFlows": true,
+    "requireAuditorGradeEvidence": true,
+    "requireExploitScenarios": true,
+    "requireFixGuidance": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-ai-limiter-after-unsafe",
+  "style": "AI chat route with limiter after provider call",
+  "framework": "Next.js App Router",
+  "variation": "post-call-limiter",
+  "nearMissType": "unsafe-ordering",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "The expensive provider call happens before the limiter.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY",
+      "evidenceExpectation": "Check before operation: no"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Keyword-only limiter detection must respect ordering."
+}

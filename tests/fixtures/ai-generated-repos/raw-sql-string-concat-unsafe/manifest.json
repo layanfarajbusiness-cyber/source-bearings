@@ -1,0 +1,22 @@
+{
+  "repoName": "raw-sql-string-concat-unsafe",
+  "style": "Generic db.query route with SQL concatenation",
+  "framework": "Next.js App Router + pg",
+  "variation": "raw-sql-string-concat",
+  "nearMissType": "unsafe",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P19-V2",
+      "file": "src/app/api/search/route.ts",
+      "reason": "Request input flows into a raw db.query SQL string.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true,
+      "expectedRuleState": "CONFIRMED"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Generic raw SQL sink fixture."
+}

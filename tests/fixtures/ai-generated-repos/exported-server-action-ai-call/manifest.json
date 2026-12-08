@@ -1,0 +1,17 @@
+{
+  "repoName": "exported-server-action-ai-call",
+  "style": "Cursor-style exported action library",
+  "framework": "Next.js Server Actions",
+  "intendedSafetyProfile": "ambiguous",
+  "expectedFindings": [],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/actions.ts",
+      "expectedConfidence": "medium",
+      "reason": "The action calls an AI provider, but no direct public abuse path is proven."
+    }
+  ],
+  "notes": "Should be review-worthy, not confirmed high/critical."
+}

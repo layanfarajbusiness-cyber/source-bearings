@@ -1,0 +1,23 @@
+{
+  "repoName": "burndown-ai-quota-logs-only-unsafe",
+  "style": "AI chat route with logging helper before provider call",
+  "framework": "Next.js App Router",
+  "variation": "quota-logs-only",
+  "nearMissType": "non-blocking-quota-wrapper",
+  "intendedSafetyProfile": "vulnerable-variation",
+  "expectedFindings": [
+    {
+      "ruleId": "P12-V2",
+      "file": "src/app/api/chat/route.ts",
+      "reason": "A metrics helper runs before the provider call but no blocking limiter or quota check is visible.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "medium",
+      "shouldAffectScore": false,
+      "expectedRuleState": "LIKELY",
+      "evidenceExpectation": "Check before operation: no"
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Non-blocking telemetry helpers should not suppress P12."
+}

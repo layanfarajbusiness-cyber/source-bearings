@@ -1,0 +1,28 @@
+[
+  {
+    "name": "example-ai-saas-clean",
+    "url": "https://github.com/owner/example-ai-saas",
+    "ref": "main",
+    "labels": {
+      "expectedFindings": [],
+      "forbiddenFindings": [
+        { "ruleId": "P01-V2", "file": "playwright.config.ts" },
+        { "ruleId": "P21-V2", "file": "src/app/api/github/webhook/route.ts" }
+      ]
+    }
+  },
+  {
+    "name": "example-ai-saas-vulnerable",
+    "url": "https://github.com/owner/example-ai-saas-vuln",
+    "labels": {
+      "expectedFindings": [
+        { "ruleId": "P19-V2", "file": "src/app/api/search/route.ts" }
+      ],
+      "forbiddenFindings": []
+    }
+  },
+  {
+    "name": "local-checkout-no-labels",
+    "dir": "/absolute/path/to/a/cloned/repo"
+  }
+]

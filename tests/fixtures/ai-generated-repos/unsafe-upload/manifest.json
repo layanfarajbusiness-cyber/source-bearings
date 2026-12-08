@@ -1,0 +1,19 @@
+{
+  "repoName": "unsafe-upload",
+  "style": "v0-style drag-and-drop upload endpoint",
+  "framework": "Next.js App Router + Supabase Storage",
+  "intendedSafetyProfile": "vulnerable",
+  "expectedFindings": [
+    {
+      "ruleId": "P11-V2",
+      "file": "src/app/api/upload/route.ts",
+      "reason": "Upload route stores a user file without size, type, or path controls.",
+      "expectedSeverity": "high",
+      "expectedConfidence": "high",
+      "shouldAffectScore": true
+    }
+  ],
+  "expectedSuppressions": [],
+  "expectedDowngrades": [],
+  "notes": "Seeded upload validation failure."
+}

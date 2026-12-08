@@ -1,0 +1,20 @@
+{
+  "repoName": "zod-validation-before-use-safe",
+  "style": "Generated CRUD route with validation in the right place",
+  "framework": "Next.js App Router + Zod",
+  "variation": "validation-before-use",
+  "nearMissType": "safe-ordering",
+  "intendedSafetyProfile": "clean-messy",
+  "expectedFindings": [],
+  "expectedSuppressions": [
+    {
+      "ruleId": "P07-V2",
+      "file": "src/app/api/projects/route.ts",
+      "safePattern": "schema.parse before database write",
+      "reason": "The request body is parsed before being used in a create call.",
+      "expectedRuleState": "SUPPRESSED"
+    }
+  ],
+  "expectedDowngrades": [],
+  "notes": "Control placement matters more than a zod import."
+}
